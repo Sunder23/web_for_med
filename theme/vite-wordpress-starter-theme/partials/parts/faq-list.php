@@ -38,7 +38,9 @@ if ( empty( $faq_items ) ) {
 				<span class="faq__icon" aria-hidden="true"></span>
 			</button>
 			<div class="faq__answer" id="<?php echo esc_attr( $faq_id_prefix . $key ); ?>">
-				<div class="faq__answer-inner entry-content"><?php echo wp_kses_post( $item['answer'] ?? '' ); ?></div>
+				<div class="faq__answer-inner">
+					<div class="faq__answer-content entry-content"><?php echo wp_kses_post( $item['answer'] ?? '' ); ?></div>
+				</div>
 			</div>
 		</div>
 	<?php endforeach; ?>
