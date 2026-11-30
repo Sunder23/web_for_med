@@ -161,6 +161,11 @@ $ease: cubic-bezier(0.5, 0, 0, 1);
 
     &__link &__name {
         color: var(--c-blue);
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+        transition: text-decoration-color 0.3s ease;
     }
 
     // «+» drawn with two 1.5px bars (Fixel Light «+» in the mock-up); the
@@ -169,6 +174,7 @@ $ease: cubic-bezier(0.5, 0, 0, 1);
         position: relative;
         flex: 0 0 32px;
         height: 32px;
+        transition: transform 0.3s ease;
 
         @include breakpoint(tablet) {
             flex-basis: 36px;
@@ -197,6 +203,42 @@ $ease: cubic-bezier(0.5, 0, 0, 1);
         flex: 0 0 36px;
         width: 36px;
         height: 36px;
+        transition: transform 0.3s ease;
+    }
+
+    // Hover / keyboard focus: the «+» of a service row grows a little; the
+    // «Перейти до кейсів» link gets underlined and its arrow grows.
+    &__toggle:focus-visible &__sign {
+        transform: scale(1.2);
+    }
+
+    &__link:focus-visible &__name {
+        text-decoration-color: currentcolor;
+    }
+
+    &__link:focus-visible &__arrow {
+        transform: scale(1.2);
+    }
+
+    @media (hover: hover) {
+        &__toggle:hover &__sign {
+            transform: scale(1.2);
+        }
+
+        &__link:hover &__name {
+            text-decoration-color: currentcolor;
+        }
+
+        &__link:hover &__arrow {
+            transform: scale(1.2);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__sign,
+        &__arrow {
+            transition: none;
+        }
     }
 
     // Phones: accordion panel (0fr → 1fr). From `tablet` the description lives
