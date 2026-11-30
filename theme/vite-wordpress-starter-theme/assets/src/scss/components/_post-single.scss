@@ -75,7 +75,7 @@ body:has(.header.is-hidden) .post-single {
 .post-single__frame {
     display: flex;
     justify-content: center;
-    padding: 36px 4px;
+    padding: 40px 4px 36px;
     // Mixed with .frame: side lines from the `mobile` breakpoint up, as on the case page.
     border-left: 0;
     border-right: 0;
@@ -115,9 +115,9 @@ body:has(.header.is-hidden) .post-single {
 .post-single__title {
     margin: 0;
     font-family: var(--f-heading);
-    font-size: 30px;
+    font-size: 26px; // phones: Figma 3589:6370
     font-weight: 700;
-    line-height: 1.1667; // 35px
+    line-height: 1.05;
     color: var(--c-dark);
     overflow-wrap: break-word;
 
@@ -254,9 +254,9 @@ body:has(.header.is-hidden) .post-single {
     >h2 {
         margin-block: 36px 20px;
         font-family: var(--f-heading);
-        font-size: 26px;
+        font-size: 20px;
         font-weight: 700;
-        line-height: 1.2308; // 32px
+        line-height: 1.25;
         color: var(--c-dark);
         scroll-margin-top: calc(var(--header-h) + var(--post-bar-h) + 24px);
 
@@ -396,9 +396,9 @@ body:has(.header.is-hidden) .post-single {
     h3 {
         margin: 0;
         font-family: var(--f-heading);
-        font-size: 24px;
+        font-size: 20px;
         font-weight: 700;
-        line-height: 1.3333; // 32px
+        line-height: 1.25;
         color: var(--c-dark);
 
         @include breakpoint(tablet) {

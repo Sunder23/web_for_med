@@ -55,7 +55,7 @@ if ( $why_items ) :
 				</div>
 				<div class="why-reasons">
 					<div class="why-reasons__header">
-						<h2 class="why-reasons__title section-title"><?php echo esc_html( $args['title'] ?? '' ); ?></h2>
+						<h2 class="why-reasons__title section-title" data-aos="fade-in" data-aos-duration="600"><?php echo esc_html( $args['title'] ?? '' ); ?></h2>
 					</div>
 					<ul class="why-reasons__list">
 						<?php

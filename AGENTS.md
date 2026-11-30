@@ -42,7 +42,7 @@ wp-boilerplate/
 │   ├── assets/src/js/               # main.js, single-cpt.js, single-post.js, single-case.js, cases-archive.js, blog-archive.js, components/ (smartHeader, headerAutoHide (cases archive slider), casesReel (title / description reels on /cases/), contactDrawer, teamHoverLabel, cardReveal (problems/solutions cards), sectionCounter (case + post `section: NN/MM`), blogLoadMore, postRelatedSlider, dashboardScale / dashboardReveal (services hero), serviceList, taskPicker, …), template-parts/blocks/
 │   ├── assets/src/scss/             # main.scss + per-template/section entries, components/ (incl. _grid-lines, _clinic-dashboard, _task-chip), mixins/
 │   ├── assets/dist/                 # Vite build output (gitignored)
-│   ├── static/                      # fonts/ (Fixel, GruntGrotesk-Bold.woff2), images/home/*.svg (section icons), images/case-placeholder.webp (single case image placeholder), images/icons/arrow-{prev,next}.svg («Актуальні теми» slider), images/icons/arrow-more.svg (services list link row)
+│   ├── static/                      # fonts/ (Fixel, GruntGrotesk-Bold.woff2), images/home/*.svg (section icons), images/case-placeholder.webp (single case image placeholder), images/icons/arrow-{prev,next}.svg («Актуальні теми» slider), images/icons/arrow-more.svg (services list link row), images/icons/arrow-down.svg (cases archive «До контактів», inlined)
 │   ├── vite.config.js, package.json, biome.json, .stylelintrc.json
 │   └── composer.json, phpcs.xml.dist, phpstan.neon, phpstan-baseline.neon, phpstan-bootstrap.php
 ├── docs/                            # getting-started.md, page-sections.md

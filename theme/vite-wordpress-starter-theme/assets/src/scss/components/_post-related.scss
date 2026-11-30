@@ -36,9 +36,9 @@
         min-width: 0;
         margin: 0;
         font-family: var(--f-heading);
-        font-size: 26px;
+        font-size: 20px; // phones: Figma 3589:6370
         font-weight: 700;
-        line-height: 1.2308; // 32px
+        line-height: 1.25;
         color: var(--c-dark);
 
         @include breakpoint(tablet) {

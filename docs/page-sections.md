@@ -50,6 +50,8 @@ Single CPT, blog and archive templates (`single*.php`, `home.php`, `archive-*.ph
 | `process` | Process title + steps with 50px icons (anchor `#process`); optional `title_mobile` replaces the title below 766px | — |
 | `why` | Chat + reasons (title inside the reasons column) | `whySection` |
 
+The `cases` card text is the same description as on the cases archive (`starter_get_case_archive_item()`: `case_archive.description` → `case_hero.subtitle`); a case without it gets no card and logs `WARN [section-cases] no description for case <ID>`. The `cases` and `why` section titles fade in with AOS (`data-aos="fade-in"`, 600ms) like the other front-page titles.
+
 Anchors `#about`, `#services`, `#cases`, `#process` are part of the markup; the menu and `activeNav` rely on them.
 
 ### Design rules (November 2026 redesign)

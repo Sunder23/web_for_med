@@ -74,9 +74,10 @@
     }
 
     // Collapsed answer: 0fr row (no height), opened by faqAccordion.js via
-    // `faq__item--open` (also rendered open with `open_first`). The bottom
-    // padding sits on the inner element, inside `overflow: hidden`, so it
-    // animates together with the height.
+    // `faq__item--open` (also rendered open with `open_first`). The inner
+    // element only clips (no padding: a grid item never shrinks below its
+    // padding, so the closed row would stay taller); the spacing lives on
+    // `__answer-content` inside the clip and animates with the height.
     &__answer {
         display: grid;
         grid-template-rows: 0fr;
@@ -89,10 +90,13 @@
 
     &__answer-inner {
         min-height: 0;
-        padding: 0 0 24px;
         overflow: hidden;
         opacity: 0;
         transition: opacity 0.3s ease;
+    }
+
+    &__answer-content {
+        padding: 0 0 24px;
 
         @include breakpoint(mobile) {
             padding-right: 52px;
@@ -135,7 +139,7 @@
         border: 0;
     }
 
-    .faq__answer-inner {
+    .faq__answer-content {
         padding: 0 25px 24px;
         font-size: 16px;
         line-height: 22px;

@@ -28,16 +28,17 @@ if ( ! $case_ids ) {
 // Cards link to the case only when Theme Options → Cases → "Посилання на кейси" is on.
 $cases_linked = (bool) starter_get_option( 'cases_links_enabled' );
 
-// Card text: "Що зроблено" (case_done), falling back to the hero subtitle.
+// Card text: the same description as on the cases archive
+// (case_archive.description, falling back to case_hero.subtitle).
 $items = array();
 foreach ( $case_ids as $case_id ) {
 	if ( 'publish' !== get_post_status( $case_id ) ) {
 		continue;
 	}
-	$case_text = (string) get_field( 'case_done', $case_id );
-	if ( '' === trim( $case_text ) ) {
-		$case_hero = (array) get_field( 'case_hero', $case_id );
-		$case_text = isset( $case_hero['subtitle'] ) ? (string) $case_hero['subtitle'] : '';
+	$archive_item = starter_get_case_archive_item( $case_id );
+	$case_text    = $archive_item ? $archive_item['description'] : '';
+	if ( '' === $case_text ) {
+		error_log( 'WARN [section-cases] no description for case ' . $case_id ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 	}
 	$items[] = array(
 		'title' => get_the_title( $case_id ),
@@ -53,7 +54,7 @@ if ( ! $items ) {
 <section class="cases" id="cases">
 	<div class="cases__wrap container">
 		<div class="cases__header frame">
-			<h2 class="section-title cases__title"><?php echo esc_html( $args['title'] ); ?></h2>
+			<h2 class="section-title cases__title" data-aos="fade-in" data-aos-duration="600"><?php echo esc_html( $args['title'] ); ?></h2>
 			<div class="cases__nav">
 				<button type="button" class="cases__button" id="casePrev" aria-label="<?php esc_attr_e( 'Стрілка вліво', 'vite-starter' ); ?>">
 					<svg width="31" height="33" viewBox="0 0 31 33" fill="none" xmlns="http://www.w3.org/2000/svg">

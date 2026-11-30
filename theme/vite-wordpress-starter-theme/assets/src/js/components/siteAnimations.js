@@ -2,6 +2,7 @@ import AOS from 'aos';
 import 'aos/dist/aos.css';
 
 import { initTitleScramble } from '@js/components/titleScramble.js';
+import { logDebug } from '@js/utils/logDebug.js';
 
 function fixAosBtnHover() {
 	document
@@ -18,12 +19,38 @@ function fixAosBtnHover() {
 		});
 }
 
+// AOS 2.3.4 measures element offsets once on startEvent (before images and
+// fonts load) and again only on window resize. Sections above that grow
+// afterwards (lazy images, fonts, sliders) leave the offsets of everything
+// below stale, so a title lower on the page fades in far too late. Re-measure
+// whenever the page height changes.
+function refreshAosOnLayoutShift() {
+	if (!('ResizeObserver' in window)) return;
+
+	let frame = 0;
+	let lastHeight = document.body.scrollHeight;
+	const observer = new ResizeObserver(() => {
+		if (frame) return;
+		frame = window.requestAnimationFrame(() => {
+			frame = 0;
+			const height = document.body.scrollHeight;
+			if (height === lastHeight) return;
+			logDebug('[aos] refresh', { from: lastHeight, to: height });
+			lastHeight = height;
+			AOS.refresh();
+		});
+	});
+	observer.observe(document.body);
+	window.addEventListener('load', () => AOS.refresh(), { once: true });
+}
+
 export function initAos() {
 	AOS.init({
 		startEvent: 'DOMContentLoaded',
 		// once: true
 	});
 	fixAosBtnHover();
+	refreshAosOnLayoutShift();
 }
 
 export function initFooterCoverText() {

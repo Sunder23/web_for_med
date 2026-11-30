@@ -32,10 +32,11 @@ import { Keyboard, Mousewheel } from 'swiper/modules';
  * items), across the loop edge too, in the covers' direction (casesReel.js).
  * Sizes live in CSS (_cases-archive.scss). Lenis is off on this page
  * (smoothScroll.js): Swiper owns the wheel over the stage.
- * Bottom zone (slider, page top): the pointer in the bottom FOOTER_ZONE of
- * the screen shows «До футера ↓» and the wheel down there scrolls the page
- * to the footer; without a fine pointer the hint is a button; End does the
- * same. Back up at the top the loop goes on from the same case.
+ * «До контактів» (slider): a 40px strip under the stage, always shown; a
+ * click scrolls the page to the footer. Bottom zone (page top): the pointer
+ * in the bottom FOOTER_ZONE of the screen sets `is-footer-hint` (no visual
+ * change: the strip lights up only on its own hover) and the wheel down there
+ * scrolls to the footer; End does the same. Back up at the top the loop goes on from the same case.
  */
 
 // Keep in sync with the `slider` mixin in scss/components/_cases-archive.scss.
@@ -66,7 +67,7 @@ const SLIDER_KEYS = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'];
 // Bottom share of the screen where the wheel down scrolls to the footer
 // (keep in sync with $footer-zone in _cases-archive.scss).
 const FOOTER_ZONE = 0.15;
-// The hint follows the pointer only with a mouse; touch screens get a button.
+// The zone follows the pointer only with a mouse (the button works for all).
 const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 
 const isOverlayOpen = () =>
@@ -112,6 +113,10 @@ export function initCasesArchive() {
 			'[data-cases-reel="title"] [data-cases-reel-item]',
 		),
 	].map((el) => el.dataset.url);
+	// Title links (the title reel, its loop clones included).
+	const titleTrack = stage.querySelector(
+		'[data-cases-reel="title"] [data-cases-reel-track]',
+	);
 	const current = root.querySelector('[data-cases-current]');
 	const count = covers.length;
 
@@ -156,6 +161,26 @@ export function initCasesArchive() {
 					.filter(Boolean)
 			: [];
 
+	// Only the active case title is in the tab order; the other reel items
+	// (and the reel's loop clones) are hidden previews. Without JS every title
+	// stays a plain focusable link.
+	let titleLinkIndex = -1;
+	const renderTitleLinks = () => {
+		if (!titleTrack || count < 2) return;
+		titleTrack.querySelectorAll('.cases-archive__case-link').forEach((a) => {
+			const item = a.closest('[data-cases-reel-item]');
+			if (item && Number(item.dataset.casesReelItem) === index) {
+				a.removeAttribute('tabindex');
+			} else {
+				a.setAttribute('tabindex', '-1');
+			}
+		});
+		if (titleLinkIndex !== index) {
+			titleLinkIndex = index;
+			logDebug('[casesArchive] title link', { index, url: urls[index] });
+		}
+	};
+
 	// `dir`: +1 / -1 — the way the covers went (the reels follow it across
 	// the loop edge), 0 — no animation (start case, mode change).
 	const render = (dir = 0) => {
@@ -163,6 +188,7 @@ export function initCasesArchive() {
 			reel.go(index, dir);
 		});
 		if (link && urls[index]) link.href = urls[index];
+		renderTitleLinks();
 
 		covers.forEach((cover) => {
 			cover.classList.toggle(
@@ -410,7 +436,12 @@ export function initCasesArchive() {
 		if (scrolled) setHint(false);
 	};
 
-	const onHintClick = () => scrollToFooter('button');
+	const onHintClick = (e) => {
+		logDebug('[casesArchive] footer button', {
+			pointerType: e.pointerType || 'keyboard',
+		});
+		scrollToFooter('button');
+	};
 
 	const bindGates = (on) => {
 		const method = on ? 'addEventListener' : 'removeEventListener';
