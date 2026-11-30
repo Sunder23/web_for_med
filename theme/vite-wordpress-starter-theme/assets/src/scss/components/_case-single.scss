@@ -304,6 +304,7 @@ body:has(.header.is-hidden) .case-single {
     >h3 {
         margin-block: 24px;
         font-family: var(--f-heading);
+        font-size: 20px; // phones: Figma 3589:6018
         font-weight: 700;
         line-height: 1.25;
 

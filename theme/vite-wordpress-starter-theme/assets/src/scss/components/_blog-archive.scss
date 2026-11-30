@@ -13,11 +13,20 @@ section.blog-archive__hero::after {
 
 .blog-archive {
 
+    // Mixed with .frame. Phones (Figma 3589:6290): no frame lines, 40/10 insets.
     &__hero-inner {
         display: flex;
         flex-direction: column;
         gap: 24px;
-        padding: 32px 10px;
+        padding: 40px 10px;
+        border-right: 0;
+        border-left: 0;
+
+        @include breakpoint(mobile) {
+            padding: 32px 10px;
+            border-right: var(--border);
+            border-left: var(--border);
+        }
 
         @include breakpoint(tablet) {
             gap: 52px;
@@ -26,12 +35,17 @@ section.blog-archive__hero::after {
     }
 
     &__label {
-        font-size: 13px;
-        font-weight: 600;
+        font-size: 12px;
+        font-weight: 500;
         line-height: 1.25;
         letter-spacing: 0.04em;
         text-transform: uppercase;
         color: var(--c-blue-light);
+
+        @include breakpoint(mobile) {
+            font-size: 13px;
+            font-weight: 600;
+        }
     }
 
     &__heading {
@@ -43,9 +57,9 @@ section.blog-archive__hero::after {
     &__title {
         margin: 0;
         font-family: var(--f-heading);
-        font-size: 20px;
+        font-size: 26px;
         font-weight: 700;
-        line-height: 1.25;
+        line-height: 1.05;
         color: var(--c-dark);
 
         @include breakpoint(mobile) {
@@ -77,18 +91,25 @@ section.blog-archive__hero::after {
         }
     }
 
+    // Phones: the cards follow the hero directly, no line above them.
     &__list {
         --section-gap: 40px;
 
-        border-top: var(--border);
+        @include breakpoint(mobile) {
+            border-top: var(--border);
+        }
     }
 
     &__container {
         display: flex;
         flex-direction: column;
         gap: 40px;
-        padding-top: 40px;
+        padding-top: 0;
         padding-bottom: 40px;
+
+        @include breakpoint(mobile) {
+            padding-top: 40px;
+        }
 
         @include breakpoint(tablet) {
             gap: 56px;
