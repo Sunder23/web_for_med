@@ -601,9 +601,9 @@ $footer-zone: 15svh;
 
     // «До контактів» (Figma 3632:1146, hover 3637:1326): a 40px strip in the
     // flow under the stage, always shown. The inner block is as wide as the
-    // page frame and turns blue on hover / focus and while the pointer is in
-    // the bottom zone (`is-footer-hint`, casesArchive.js: the wheel down there
-    // scrolls to the footer). Click → footer.
+    // page frame and turns blue on hover / focus of the button itself only
+    // (the invisible bottom zone of casesArchive.js does not light it up; the
+    // wheel down there still scrolls to the footer). Click → footer.
     .cases-archive__footer-hint {
         @include slider {
             flex: none;
@@ -643,8 +643,7 @@ $footer-zone: 15svh;
     }
 
     .cases-archive__footer-hint:hover .cases-archive__footer-hint-inner,
-    .cases-archive__footer-hint:focus-visible .cases-archive__footer-hint-inner,
-    &.is-footer-hint .cases-archive__footer-hint-inner {
+    .cases-archive__footer-hint:focus-visible .cases-archive__footer-hint-inner {
         @include slider {
             background: var(--c-blue);
             color: var(--c-white);
@@ -652,8 +651,7 @@ $footer-zone: 15svh;
     }
 
     .cases-archive__footer-hint:hover .cases-archive__footer-arrow,
-    .cases-archive__footer-hint:focus-visible .cases-archive__footer-arrow,
-    &.is-footer-hint .cases-archive__footer-arrow {
+    .cases-archive__footer-hint:focus-visible .cases-archive__footer-arrow {
         @include slider {
             animation: cases-archive-hint-bob 1.2s ease-in-out infinite;
 

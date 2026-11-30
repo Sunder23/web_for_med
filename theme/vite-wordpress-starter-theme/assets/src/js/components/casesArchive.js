@@ -34,9 +34,9 @@ import { Keyboard, Mousewheel } from 'swiper/modules';
  * (smoothScroll.js): Swiper owns the wheel over the stage.
  * «До контактів» (slider): a 40px strip under the stage, always shown; a
  * click scrolls the page to the footer. Bottom zone (page top): the pointer
- * in the bottom FOOTER_ZONE of the screen puts the strip in its hover state
- * (`is-footer-hint`) and the wheel down there scrolls to the footer; End does
- * the same. Back up at the top the loop goes on from the same case.
+ * in the bottom FOOTER_ZONE of the screen sets `is-footer-hint` (no visual
+ * change: the strip lights up only on its own hover) and the wheel down there
+ * scrolls to the footer; End does the same. Back up at the top the loop goes on from the same case.
  */
 
 // Keep in sync with the `slider` mixin in scss/components/_cases-archive.scss.
