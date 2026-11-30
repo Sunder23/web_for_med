@@ -6,7 +6,8 @@
  * The captions (Client / Final product), case titles and descriptions
  * form vertical reels (all items stacked, the track slides to the active one,
  * as on grndwrk.studio; casesReel.js); one «Читати кейс» link under them points
- * at the active case. Covers are rendered for every case; casesArchive.js runs
+ * at the active case. Each title is a link to its case (casesArchive.js keeps
+ * only the active one in the tab order). Covers are rendered for every case; casesArchive.js runs
  * Swiper on the covers (viewport = container, track = wrapper, cover = slide)
  * and drives the reels.
  * Without JS the covers form a horizontal scroll-snap lane, titles and
@@ -88,7 +89,7 @@ $starter_count_str = str_pad( (string) $starter_count, 2, '0', STR_PAD_LEFT );
 					<div class="cases-archive__reel" data-cases-reel="title">
 						<div class="cases-archive__reel-track" data-cases-reel-track>
 							<?php foreach ( $starter_cases as $starter_i => $starter_case ) : ?>
-								<h2 class="cases-archive__case-title cases-archive__reel-item<?php echo 0 === $starter_i ? ' is-active' : ''; ?>" data-cases-reel-item="<?php echo esc_attr( (string) $starter_i ); ?>" data-url="<?php echo esc_url( $starter_case['url'] ); ?>"><?php echo esc_html( $starter_case['title'] ); ?></h2>
+								<h2 class="cases-archive__case-title cases-archive__reel-item<?php echo 0 === $starter_i ? ' is-active' : ''; ?>" data-cases-reel-item="<?php echo esc_attr( (string) $starter_i ); ?>" data-url="<?php echo esc_url( $starter_case['url'] ); ?>"><a class="cases-archive__case-link" href="<?php echo esc_url( $starter_case['url'] ); ?>"><?php echo esc_html( $starter_case['title'] ); ?></a></h2>
 							<?php endforeach; ?>
 						</div>
 					</div>
@@ -159,11 +160,33 @@ $starter_count_str = str_pad( (string) $starter_count, 2, '0', STR_PAD_LEFT );
 		<?php endif; ?>
 	</div>
 
-	<?php if ( $starter_count > 1 ) : ?>
-		<?php // Slider mode: bottom zone hint, wheel down there scrolls to the footer (casesArchive.js); a button on touch screens. ?>
+	<?php
+	if ( $starter_count > 1 ) :
+		// Slider mode only: a 40px strip under the stage (Figma 3632:1146, hover 3637:1326).
+		// Click, End or the wheel in the bottom zone scroll to the footer (casesArchive.js).
+		$starter_arrow_file = get_template_directory() . '/static/images/icons/arrow-down.svg';
+		$starter_arrow_svg  = file_exists( $starter_arrow_file ) ? (string) file_get_contents( $starter_arrow_file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme SVG.
+		$starter_arrow_kses = array(
+			'svg'  => array(
+				'width'       => true,
+				'height'      => true,
+				'viewbox'     => true,
+				'fill'        => true,
+				'xmlns'       => true,
+				'aria-hidden' => true,
+				'focusable'   => true,
+			),
+			'path' => array(
+				'd'    => true,
+				'fill' => true,
+			),
+		);
+		?>
 		<button type="button" class="cases-archive__footer-hint" data-cases-footer-hint aria-controls="contacts">
-			<span><?php esc_html_e( 'До футера', 'vite-starter' ); ?></span>
-			<span class="cases-archive__footer-arrow" aria-hidden="true">↓</span>
+			<span class="cases-archive__footer-hint-inner">
+				<span><?php esc_html_e( 'До контактів', 'vite-starter' ); ?></span>
+				<span class="cases-archive__footer-arrow" aria-hidden="true"><?php echo wp_kses( $starter_arrow_svg, $starter_arrow_kses ); ?></span>
+			</span>
 		</button>
 	<?php endif; ?>
 </main>
