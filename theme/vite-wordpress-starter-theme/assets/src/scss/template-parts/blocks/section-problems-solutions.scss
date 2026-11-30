@@ -170,9 +170,10 @@
   border-bottom: var(--border);
 
   // Mixed with .container.
-  // Figma 3180:3594: 60/35 on phones (305px text column).
+  // Phones: 60px vertical, 25px sides — the text lines up with the problem /
+  // solution card texts (full-bleed wraps + 25px card padding).
   &__inner {
-    padding: 60px 35px;
+    padding: 60px 25px;
 
     @include breakpoint(mobile) {
       padding: 70px calc(var(--pad-x) + 16px);
