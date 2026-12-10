@@ -278,6 +278,10 @@
     }
   }
 
+  &__result + &__result {
+    margin-top: 8px;
+  }
+
   &__text + &__result {
     margin-top: 14px;
 
