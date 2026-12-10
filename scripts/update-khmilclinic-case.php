@@ -1,5 +1,8 @@
 <?php
 /**
+ * Superseded by migrate-case-fields.php: writes the old case fields (case_archive / case_hero /
+ * case_intro / case_done) that the theme no longer reads. Kept for history; do not run.
+ *
  * Khmilclinic case (`cases/khmilclinic-redesign`): refill from the design
  * (Figma huDLClWg3dIpXyzLMuVHEs, desktop 3402:462, content column 3402:474).
  *

@@ -15,7 +15,6 @@
 // Per-CPT source of the card excerpt: [ group field, sub field ]; blog posts use the post excerpt.
 $excerpt_map = array(
 	'directions' => array( 'direction_hero', 'description' ),
-	'cases'      => array( 'case_hero', 'subtitle' ),
 );
 
 $extra_class    = ! empty( $args['class'] ) ? ' ' . $args['class'] : '';

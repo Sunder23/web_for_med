@@ -1,5 +1,8 @@
 <?php
 /**
+ * Superseded by migrate-case-fields.php: writes the old case fields (case_archive / case_hero /
+ * case_intro / case_done) that the theme no longer reads. Kept for history; do not run.
+ *
  * Prepare case content for the new /cases/ archive (Figma huDLClWg3dIpXyzLMuVHEs, node 3025:141).
  *
  * - Promedi (#566): published, menu_order = 1, `case_archive` title / description

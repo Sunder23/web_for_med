@@ -52,7 +52,7 @@ Order since the December 2026 redesign (Figma desktop 3674:757, `scripts/update-
 | `why` | Chat + reasons (title inside the reasons column) | `whySection` |
 | `testimonials` | «Співпраця очима клієнтів»: repeater `items` (`company`, `text`, `avatar`, `name`, `role`) over the `.grid-lines` grid (12.5px cells on phones, 45px from `mobile`); 1 / 2 (`mobile`) / 3 (`tablet`) cards per view (Swiper); arrows from `tablet`, dots below it (hidden by Swiper when everything fits). Rows without text are skipped with a `WARN`. Figma desktop 3674:1605, mobile 3691:1265 | `testimonialsSlider` |
 
-The `cases` card text is the same description as on the cases archive (`starter_get_case_archive_item()`: `case_archive.description` → `case_hero.subtitle`); a case without it gets no card and logs `WARN [section-cases] no description for case <ID>`. The `cases` and `why` section titles fade in with AOS (`data-aos="fade-in"`, 600ms) like the other front-page titles.
+The `cases` card shows the case's «Короткий опис» (`case_card.short_description`, falling back to «Опис для архіву»; `starter_get_case_card()`), then «Результат 1 / 2» in bold, one per line; the «Галузь» terms (`case_industry`) are chips over the top of the card image. Without text and results there is no card box (`WARN [section-cases] no description for case <ID>`). The `cases` and `why` section titles fade in with AOS (`data-aos="fade-in"`, 600ms) like the other front-page titles.
 
 Anchors `#about`, `#services`, `#cases`, `#process` are part of the markup; the menu and `activeNav` rely on them.
 

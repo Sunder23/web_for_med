@@ -85,7 +85,7 @@ Decisions:
 
 ### Phase 3 — Migration, cleanup, docs
 
-- [ ] **Task 6: WP-CLI migration script**
+- [x] **Task 6: WP-CLI migration script**
   Files: `scripts/migrate-case-fields.php` (new), `AGENTS.md` scripts list.
   - Header like `scripts/remove-services-cpt.php`: no arg = dry run, `apply` writes. Run: `docker compose -f docker/compose.yml run --rm wpcli wp eval-file /scripts/migrate-case-fields.php [apply]`.
   - Terms: create the 7 «Галузь» terms if missing (`term_exists` / `wp_insert_term`).
@@ -99,7 +99,7 @@ Decisions:
   - Never delete old meta. Log one line per post and field: `would set` / `set` / `skip (filled)` / `nothing to migrate`, plus totals; `WP_CLI::warning()` on failures; report cases left with no card text and no client.
   - Run the dry run locally (cases 611, 579, 566, 565, 276, 275, 612, 613, 277), then `apply`, then check the home, /cases/ and two singles.
 
-- [ ] **Task 7: Remove stale readers + docs**
+- [x] **Task 7: Remove stale readers + docs**
   Files: `partials/parts/post-card.php` (drop the `'cases' => array( 'case_hero', 'subtitle' )` entry), `template-parts/archive-cpt.php` (same entry; file looks unused — check with grep and delete it if nothing loads it), `scripts/update-cases-archive.php`, `scripts/update-khmilclinic-case.php`, `scripts/update-promedi-case.php` (they write old fields: add a header note «superseded by migrate-case-fields.php», no logic changes), `docs/single-pages.md` (single case table: label = `case_details.client`, no lead/image, sidebar rows incl. Галузь and «Хто робив», callout), `docs/page-sections.md` (cases card: short description + results + industry), `AGENTS.md` (taxonomies list `case_industry`, `_callout.scss`, migration script).
   - Grep the whole repo for `case_hero|case_archive|case_intro|case_done|project_name` afterwards: only the migration script and old one-off scripts may mention them.
   - Run `composer lint`, `npm run lint`, `npm run build`; visual check in Claude in Chrome (single case desktop + phone, home cases slider, /cases/).
