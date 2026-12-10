@@ -1,0 +1,29 @@
+// Cases grid items (partials/parts/cases-grid.php): industry tags above the blog card.
+.cases-grid {
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+
+        &.is-hidden {
+            display: none;
+        }
+    }
+
+    &__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__empty {
+        margin: 0;
+        font-size: 17px;
+        color: var(--c-grey);
+    }
+}

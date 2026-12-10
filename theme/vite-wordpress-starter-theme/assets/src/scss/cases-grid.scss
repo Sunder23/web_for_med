@@ -1,0 +1,7 @@
+// Cases archive in the grid mode (partials/parts/cases-grid.php): blog listing layout,
+// filter chips and industry tags above the cards. `.tag` comes from main.scss.
+@use "components/task-chip";
+@use "components/blog-card";
+@use "components/blog-archive";
+@use "components/case-filters";
+@use "components/cases-grid";
