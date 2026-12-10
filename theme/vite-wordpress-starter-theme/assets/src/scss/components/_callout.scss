@@ -1,0 +1,80 @@
+@use "../mixins/breakpoint" as *;
+
+// Callout with a CTA (block style "callout", Figma 3474:1240) in the blog post and
+// single case content: a light panel with a heading, text and a button.
+
+$panel-bg: rgb(80 111 115 / 4%);
+
+:is(.post-single__content, .case-single__content) > .wp-block-group.is-style-callout {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 32px 0 0;
+    padding: 24px 20px;
+    background: $panel-bg;
+    color: var(--c-dark-blue);
+
+    @include breakpoint(tablet) {
+        gap: 22px;
+        margin-top: 34px;
+        padding: 38px 40px;
+    }
+}
+
+:is(.post-single__content, .case-single__content) .is-style-callout {
+    h3 {
+        margin: 0;
+        font-family: var(--f-heading);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--c-dark);
+
+        @include breakpoint(tablet) {
+            font-size: 28px;
+            line-height: 1.18;
+        }
+    }
+
+    p {
+        margin: 0;
+        color: var(--c-dark-blue);
+    }
+
+    // 14px between the paragraphs, 32px (desktop) before the button.
+    p + p {
+        margin-top: -4px;
+
+        @include breakpoint(tablet) {
+            margin-top: -8px;
+        }
+    }
+
+    .wp-block-buttons {
+        margin: 0;
+
+        @include breakpoint(tablet) {
+            margin-top: 10px;
+        }
+    }
+
+    .wp-block-button {
+        width: 100%;
+
+        @include breakpoint(mobile) {
+            width: auto;
+        }
+    }
+
+    .wp-block-button__link {
+        width: 100%;
+        padding: 14px 20px;
+        font-size: 16px;
+
+        @include breakpoint(mobile) {
+            width: auto;
+            padding: 18px 24px;
+            font-size: 18px;
+        }
+    }
+}

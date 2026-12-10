@@ -1,12 +1,13 @@
 <?php
 /**
  * Post author line: square avatar 32×32, name linking to the author archive, publish date.
- * Used by the blog card and the single post intro.
+ * Used by the blog card, the single post intro and the single case sidebar («Хто робив»).
  *
  * @param array $args {
  *     @type int|WP_Post $post  Post; the current post by default.
  *     @type string      $class Optional extra classes (mix with the parent element).
  *     @type int         $size  Avatar size in px. Default 32.
+ *     @type bool        $show_date Whether to print the publish date. Default true.
  * }
  *
  * @package Vite_Starter
@@ -20,6 +21,7 @@ if ( ! $author_post instanceof WP_Post ) {
 
 $extra_class = ! empty( $args['class'] ) ? ' ' . $args['class'] : '';
 $avatar_size = ! empty( $args['size'] ) ? (int) $args['size'] : 32;
+$show_date   = ! isset( $args['show_date'] ) || (bool) $args['show_date'];
 $author      = starter_get_post_author( $author_post );
 ?>
 <div class="post-author<?php echo esc_attr( $extra_class ); ?>">
@@ -53,5 +55,7 @@ $author      = starter_get_post_author( $author_post );
 			<span class="post-author__name"><?php echo esc_html( $author['name'] ); ?></span>
 		</a>
 	<?php endif; ?>
-	<time class="post-author__date" datetime="<?php echo esc_attr( get_the_date( 'c', $author_post ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y', $author_post ) ); ?></time>
+	<?php if ( $show_date ) : ?>
+		<time class="post-author__date" datetime="<?php echo esc_attr( get_the_date( 'c', $author_post ) ); ?>"><?php echo esc_html( get_the_date( 'd.m.Y', $author_post ) ); ?></time>
+	<?php endif; ?>
 </div>

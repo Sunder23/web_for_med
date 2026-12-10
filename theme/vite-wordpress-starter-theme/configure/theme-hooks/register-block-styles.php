@@ -3,8 +3,8 @@
  * Block styles for article content.
  * Case singles: a larger chapter heading, a conclusion paragraph and a gallery that
  * stacks its images on phones (assets/src/scss/components/_case-single.scss).
- * Blog posts: a CTA callout and a figure with one caption for its pictures
- * (assets/src/scss/components/_post-single.scss).
+ * Blog posts and case singles: a CTA callout (assets/src/scss/components/_callout.scss).
+ * Blog posts: a figure with one caption for its pictures (assets/src/scss/components/_post-single.scss).
  *
  * @package Vite_Starter
  */

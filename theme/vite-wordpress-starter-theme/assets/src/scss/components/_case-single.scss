@@ -148,42 +148,6 @@ body:has(.header.is-hidden) .case-single {
     }
 }
 
-.case-single__lead {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.4375; // 23px
-    color: var(--c-grey);
-
-    @include breakpoint(tablet) {
-        font-size: 18px;
-        line-height: 1.45;
-    }
-
-    >* {
-        margin: 0;
-    }
-}
-
-.case-single__image {
-    margin: 11px -10px 0; // 35 from the lead with the 24px gap
-
-    @include breakpoint(tablet) {
-        margin: 0;
-        padding: 20px 0;
-    }
-}
-
-// Cover crop 74:49 as in the design (345×228 mobile, 880×583 desktop).
-.case-single__img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 74 / 49;
-    object-fit: cover;
-}
 
 // --- Project details ------------------------------------------------------------
 
@@ -259,7 +223,7 @@ body:has(.header.is-hidden) .case-single {
 .case-single__content {
     grid-area: content;
     min-width: 0;
-    padding-top: 35px; // after the details, or after the image when a case has none
+    padding-top: 35px; // after the details (phones)
     font-size: 16px;
     line-height: 1.4375; // 23px
 

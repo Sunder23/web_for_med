@@ -255,12 +255,52 @@
     }
   }
 
-  // "Що зроблено" is limited to 200 characters in ACF; the clamp is a safety net.
+  // Short description: 6 lines at most.
   &__text {
     display: -webkit-box;
     overflow: hidden;
     margin: 0;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 6;
+  }
+
+  // Results (case_card.result_1 / result_2): bold, one per line under the text.
+  &__result {
+    margin: 0;
+    font-weight: 700;
+    color: var(--c-dark);
+  }
+
+  &__text + &__result {
+    margin-top: 8px;
+  }
+
+  // Галузь tags (mixed with .tag): chips over the top edge of the visual.
+  &__tags {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    right: 20px;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include breakpoint(mobile) {
+      top: 20px;
+      left: 40px;
+      right: 40px;
+    }
+  }
+
+  &__tag {
+    padding: 5px 8px;
+    border-radius: var(--radius);
+    background: #fbfdff;
+    font-size: 11px;
+    color: var(--c-blue);
   }
 }
