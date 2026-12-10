@@ -28,7 +28,7 @@ function starter_register_case_deliverable_taxonomy() {
 				'search_items'  => __( 'Шукати роботи', 'vite-starter' ),
 				'not_found'     => __( 'Робіт не знайдено', 'vite-starter' ),
 			),
-			'description'        => __( 'Що зроблено в кейсі: UX/UI Design, Web Development, Content Architecture…', 'vite-starter' ),
+			'description'        => __( 'Що зроблено в кейсі: UX/UI Design, Web Development, Content Architecture… Виводиться: архів кейсів (фільтр).', 'vite-starter' ),
 			'hierarchical'       => true,
 			'public'             => false,
 			'publicly_queryable' => false,

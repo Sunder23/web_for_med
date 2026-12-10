@@ -11,6 +11,7 @@
  *     @type string $title_tag h2 or h3. Default h2.
  *     @type string $variant   default | compact («Актуальні теми»: 361×220 cover, full title on phones).
  *     @type string $sizes     Optional `sizes` for the cover.
+ *     @type bool   $author    Show the author line. Default true (false on the cases grid).
  * }
  *
  * @package Vite_Starter
@@ -25,6 +26,7 @@ $cover_sizes = ! empty( $args['sizes'] )
 	: ( 'compact' === $variant ? '(min-width: 1024px) 361px, 100vw' : '(min-width: 1024px) 411px, (min-width: 766px) 50vw, 100vw' );
 $card_class  = 'blog-card blog-card--' . $variant . $extra_class;
 $permalink   = get_permalink();
+$show_author = ! isset( $args['author'] ) || false !== $args['author'];
 ?>
 <article class="<?php echo esc_attr( $card_class ); ?>">
 	<div class="blog-card__cover">
@@ -58,14 +60,16 @@ $permalink   = get_permalink();
 			<a class="blog-card__link" href="<?php echo esc_url( $permalink ); ?>"><?php the_title(); ?></a>
 		</<?php echo esc_html( $title_tag ); ?>>
 		<?php
-		get_template_part(
-			'partials/parts/post-author',
-			null,
-			array(
-				'post'  => get_post(),
-				'class' => 'blog-card__meta' . ( 'compact' === $variant ? ' post-author--small' : '' ),
-			)
-		);
+		if ( $show_author ) {
+			get_template_part(
+				'partials/parts/post-author',
+				null,
+				array(
+					'post'  => get_post(),
+					'class' => 'blog-card__meta' . ( 'compact' === $variant ? ' post-author--small' : '' ),
+				)
+			);
+		}
 		?>
 	</div>
 </article>

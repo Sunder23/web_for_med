@@ -39,6 +39,16 @@ function starter_is_blog_listing() {
 }
 
 /**
+ * Whether /cases/ renders as the card grid with filters (partials/parts/cases-grid.php)
+ * instead of the slider: Theme Options → Cases → «Архів кейсів як блог».
+ *
+ * @return bool
+ */
+function starter_is_cases_grid() {
+	return is_post_type_archive( 'cases' ) && (bool) starter_get_option( 'cases_archive_grid' );
+}
+
+/**
  * Enqueues assets for CPT archives (the blog listing and /cases/ have their own).
  *
  * @return void
@@ -67,7 +77,7 @@ function starter_enqueue_blog_archive_assets() {
 add_action( 'wp_enqueue_scripts', 'starter_enqueue_blog_archive_assets', 110 );
 
 /**
- * Enqueues assets for the cases archive (/cases/, vertical case slider).
+ * Enqueues assets for the cases archive: the card grid with filters or the vertical case slider.
  *
  * @return void
  */
@@ -76,18 +86,23 @@ function starter_enqueue_cases_archive_assets() {
 		return;
 	}
 
+	if ( starter_is_cases_grid() ) {
+		starter_enqueue_template_assets( 'starter-cases-grid', 'cases-grid.scss', 'cases-grid.js' );
+		return;
+	}
+
 	starter_enqueue_template_assets( 'starter-cases-archive', 'cases-archive.scss', 'cases-archive.js' );
 }
 add_action( 'wp_enqueue_scripts', 'starter_enqueue_cases_archive_assets', 110 );
 
 /**
- * Marks the cases archive on <body> (one-screen layout: footer pinned to the viewport bottom).
+ * Marks the slider cases archive on <body> (one-screen layout, no Lenis); the grid mode scrolls normally.
  *
  * @param string[] $classes Body classes.
  * @return string[] Modified body classes.
  */
 function starter_cases_archive_body_class( $classes ) {
-	if ( is_post_type_archive( 'cases' ) ) {
+	if ( is_post_type_archive( 'cases' ) && ! starter_is_cases_grid() ) {
 		$classes[] = 'is-cases-archive';
 	}
 

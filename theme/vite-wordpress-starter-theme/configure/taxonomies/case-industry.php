@@ -29,7 +29,7 @@ function starter_register_case_industry_taxonomy() {
 				'search_items'  => __( 'Шукати галузі', 'vite-starter' ),
 				'not_found'     => __( 'Галузей не знайдено', 'vite-starter' ),
 			),
-			'description'        => __( 'Галузь клініки: стоматологія, репродуктологія… Виводиться: головна (теги картки), сторінка кейсу (бокова панель).', 'vite-starter' ),
+			'description'        => __( 'Галузь клініки: стоматологія, репродуктологія… Виводиться: головна (теги картки), сторінка кейсу (бокова панель), архів кейсів (теги та фільтр).', 'vite-starter' ),
 			'hierarchical'       => true,
 			'public'             => false,
 			'publicly_queryable' => false,

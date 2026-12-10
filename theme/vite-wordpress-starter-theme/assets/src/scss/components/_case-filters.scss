@@ -1,0 +1,49 @@
+@use "../mixins/breakpoint" as *;
+
+// Filter rows of the cases grid (caseFilters.js). Chips are .task-chip
+// (selected state = aria-pressed); one row per taxonomy.
+.case-filters {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @include breakpoint(tablet) {
+        position: sticky;
+        top: calc(var(--header-h) + 24px);
+        gap: 32px;
+        // Low screens: the sidebar scrolls on its own instead of being cut off.
+        max-height: calc(100dvh - var(--header-h) - 48px);
+        overflow-y: auto;
+    }
+
+    // display: flex would beat the UA [hidden] rule (no JS → no filters).
+    &[hidden] {
+        display: none;
+    }
+
+    // Caption above its chips (also in the tablet+ sidebar).
+    &__row {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    &__caption {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--c-blue-light);
+    }
+
+    &__chip {
+        cursor: pointer;
+    }
+}
