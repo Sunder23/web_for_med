@@ -268,12 +268,22 @@
   // Results (case_card.result_1 / result_2): bold, one per line under the text.
   &__result {
     margin: 0;
+    font-size: 16px;
     font-weight: 700;
+    line-height: 1.35;
     color: var(--c-dark);
+
+    @include breakpoint(mobile) {
+      font-size: 18px;
+    }
   }
 
   &__text + &__result {
-    margin-top: 8px;
+    margin-top: 14px;
+
+    @include breakpoint(mobile) {
+      margin-top: 18px;
+    }
   }
 
   // Галузь tags (mixed with .tag): chips over the top edge of the visual.
