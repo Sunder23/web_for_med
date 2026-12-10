@@ -26,10 +26,20 @@ function starter_get_post_author( $post = null ) {
 		return null;
 	}
 
+	return starter_get_user_card( $user );
+}
+
+/**
+ * Name, author archive link and avatar of a user (shared by post authors and the case team).
+ *
+ * @param WP_User $user User.
+ * @return array{id:int,name:string,url:string,avatar_id:int} User data.
+ */
+function starter_get_user_card( $user ) {
 	return array(
-		'id'        => $user_id,
+		'id'        => (int) $user->ID,
 		'name'      => $user->display_name,
-		'url'       => get_author_posts_url( $user_id ),
-		'avatar_id' => (int) starter_get_field( 'user_avatar', 'user_' . $user_id, 0 ),
+		'url'       => get_author_posts_url( $user->ID ),
+		'avatar_id' => (int) starter_get_field( 'user_avatar', 'user_' . $user->ID, 0 ),
 	);
 }

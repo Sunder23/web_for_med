@@ -218,6 +218,16 @@ body:has(.header.is-hidden) .case-single {
     }
 }
 
+// «Хто робив»: one author line per team member.
+.case-single__team {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
 // --- Content: overrides of components/entry-content -----------------------------
 
 .case-single__content {

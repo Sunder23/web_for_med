@@ -31,14 +31,14 @@ function starter_get_case_term_names( $post, $taxonomy ) {
 }
 
 /**
- * Builds the data for the single case page: /*CASE*\/ label, sidebar details
- * and the number of sections for the "Section: NN/MM" counter.
+ * Builds the data for the single case page: /*CASE*\/ label, sidebar details,
+ * the «Хто робив» team (repeater case_team) and the number of sections for the "Section: NN/MM" counter.
  *
  * Fallbacks: client (case_details.client) → post title. live_url without a scheme
  * gets https:// (the field is plain text so editors can type "example.com").
  *
  * @param int|WP_Post $post Case post or ID.
- * @return array{client:string,details:array<int,array{key:string,label:string,value:string,url:string}>,sections_total:int}|null Page data, or null for an invalid post.
+ * @return array{client:string,details:array<int,array{key:string,label:string,value:string,url:string}>,team:array<int,array{id:int,name:string,url:string,avatar_id:int,role:string}>,sections_total:int}|null Page data, or null for an invalid post.
  */
 function starter_get_case_single_data( $post ) {
 	$post = get_post( $post );
@@ -91,12 +91,25 @@ function starter_get_case_single_data( $post ) {
 		);
 	}
 
+	// «Хто робив»: rows without an existing user are skipped.
+	$team      = array();
+	$team_rows = starter_get_field( 'case_team', $post->ID, array() );
+	foreach ( is_array( $team_rows ) ? $team_rows : array() as $team_row ) {
+		$member = get_userdata( (int) starter_get_array_value( $team_row, 'member', 0 ) );
+		if ( ! $member instanceof WP_User ) {
+			error_log( 'WARN [case-single] case_team row without a user in case ' . $post->ID ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			continue;
+		}
+		$team[] = starter_get_user_card( $member ) + array( 'role' => trim( (string) starter_get_array_value( $team_row, 'role', '' ) ) );
+	}
+
 	// Section 01 is the intro, then one section per h2 of the content (JS re-counts from the DOM).
 	$sections_total = 1 + count( starter_collect_headings( (string) $post->post_content ) );
 
 	return array(
 		'client'         => $client,
 		'details'        => $details_rows,
+		'team'           => $team,
 		'sections_total' => $sections_total,
 	);
 }

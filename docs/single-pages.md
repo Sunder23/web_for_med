@@ -63,7 +63,7 @@ Run: `MSYS_NO_PATHCONV=1 docker compose -f docker/compose.yml run --rm wpcli wp 
 |-------|------|---------|
 | 1 | Utility bar (sticky): `/*CASE: {client} */` label + `Section: NN/MM` counter | `partials/parts/case-single.php` |
 | 2 | Intro: H1 (`the_title()`) only — no lead, no image (the featured image is used only by the previews) | ″ |
-| 3 | Project details sidebar (`dl`), last row «Хто робив»: the post author via `partials/parts/post-author.php` (`show_date => false`; skipped without an author) | ″ |
+| 3 | Project details sidebar (`dl`), last row «Хто робив»: the ACF repeater `case_team` (member = a WP user with the `user_avatar` field, role on the project), one `partials/parts/post-author.php` line per member with the role as `note` (`show_date => false`); skipped when empty | ″ |
 | 4 | Post content in `.entry-content.case-single__content` | ″ (`the_content()`) |
 | 5 | Prev / next strip (loops at the ends, titles hidden on phones) | `partials/parts/case-nav.php` |
 

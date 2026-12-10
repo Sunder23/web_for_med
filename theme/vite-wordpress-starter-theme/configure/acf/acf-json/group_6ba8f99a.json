@@ -241,6 +241,75 @@
                     "append": ""
                 }
             ]
+        },
+        {
+            "key": "field_c7d41e50",
+            "label": "Хто робив",
+            "name": "case_team",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Виводиться: сторінка кейсу, бокова панель «Хто робив» (фото, ім’я, роль у проєкті). Учасник — користувач сайту з аватаром. Порожньо → рядок не виводиться.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "pagination": 0,
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Додати учасника",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_c7d41e51",
+                    "label": "Учасник",
+                    "name": "member",
+                    "aria-label": "",
+                    "type": "user",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "role": "",
+                    "return_format": "id",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "allow_in_bindings": 0,
+                    "bidirectional": 0,
+                    "bidirectional_target": [],
+                    "parent_repeater": "field_c7d41e50"
+                },
+                {
+                    "key": "field_c7d41e52",
+                    "label": "Роль у проєкті",
+                    "name": "role",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Напр. «Дизайн», «Розробка», «SEO».",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "Дизайн",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_c7d41e50"
+                }
+            ]
         }
     ],
     "location": [
@@ -261,5 +330,5 @@
     "active": true,
     "description": "Case fields: card texts (home, /cases/) and single page data.",
     "show_in_rest": 0,
-    "modified": 1796901411
+    "modified": 1796904659
 }
