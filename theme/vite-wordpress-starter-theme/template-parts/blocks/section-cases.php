@@ -28,22 +28,29 @@ if ( ! $case_ids ) {
 // Cards link to the case only when Theme Options → Cases → "Посилання на кейси" is on.
 $cases_linked = (bool) starter_get_option( 'cases_links_enabled' );
 
-// Card text: the same description as on the cases archive
-// (case_archive.description, falling back to case_hero.subtitle).
+// Card: short description (falls back to the archive one), results, Галузь tags.
 $items = array();
 foreach ( $case_ids as $case_id ) {
 	if ( 'publish' !== get_post_status( $case_id ) ) {
 		continue;
 	}
-	$archive_item = starter_get_case_archive_item( $case_id );
-	$case_text    = $archive_item ? $archive_item['description'] : '';
+	$case_card = starter_get_case_card( $case_id );
+	$case_text = $case_card ? $case_card['short'] : '';
 	if ( '' === $case_text ) {
 		error_log( 'WARN [section-cases] no description for case ' . $case_id ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 	}
+	// Card background: the case's featured image.
+	$bg_id = (int) get_post_thumbnail_id( $case_id );
+	if ( ! $bg_id ) {
+		error_log( 'WARN [section-cases] no featured image for case ' . $case_id ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+	}
 	$items[] = array(
-		'title' => get_the_title( $case_id ),
-		'url'   => $cases_linked ? (string) get_permalink( $case_id ) : '',
-		'text'  => $case_text,
+		'title'      => get_the_title( $case_id ),
+		'url'        => $cases_linked ? (string) get_permalink( $case_id ) : '',
+		'text'       => $case_text,
+		'results'    => $case_card ? $case_card['results'] : array(),
+		'industries' => $case_card ? $case_card['industries'] : array(),
+		'bg_id'      => $bg_id,
 	);
 }
 
@@ -69,28 +76,9 @@ if ( ! $items ) {
 			</div>
 		</div>
 		<div class="cases-slider swiper" id="casesSlider">
-			<?php
-			$image_url = wp_get_attachment_image_url( $args['bg_image'], 'full' );
-			echo wp_get_attachment_image( $args['bg_image'], 'full', '', array( 'class' => 'cases-slider__background' ) );
-			?>
 			<div class="cases-slider__track swiper-wrapper">
 
-				<?php
-				foreach ( $items as $key => $item ) :
-					switch ( $key % 3 ) {
-						case 0:
-							$position = 'left center';
-							break;
-
-						case 1:
-							$position = 'center center';
-							break;
-
-						case 2:
-							$position = 'right center';
-							break;
-					}
-					?>
+				<?php foreach ( $items as $item ) : ?>
 					<div class="cases-slide swiper-slide">
 						<?php if ( $cases_linked ) : ?>
 							<a class="cases-slide__inner" href="<?php echo esc_url( $item['url'] ); ?>">
@@ -100,12 +88,37 @@ if ( ! $items ) {
 							<div class="cases-slide__desc">
 								<h3 class="cases-slide__title"><?php echo esc_html( $item['title'] ); ?></h3>
 							</div>
-							<div class="cases-slide__visual" style="
-							--case-bg-mobile: url('<?php echo esc_url( $image_url ); ?>');
-							--case-bg-position: <?php echo esc_attr( $position ); ?>; ">
-								<?php if ( $item['text'] ) : ?>
+							<div class="cases-slide__visual">
+								<?php
+								if ( $item['bg_id'] ) {
+									echo wp_get_attachment_image(
+										$item['bg_id'],
+										'large',
+										false,
+										array(
+											'class'   => 'cases-slide__bg',
+											'alt'     => '',
+											'loading' => 'lazy',
+											'sizes'   => '(min-width: 1024px) 450px, (min-width: 766px) 50vw, 100vw',
+										)
+									);
+								}
+								?>
+								<?php if ( $item['industries'] ) : ?>
+									<ul class="cases-slide__tags">
+										<?php foreach ( $item['industries'] as $industry ) : ?>
+											<li class="tag cases-slide__tag"><?php echo esc_html( $industry ); ?></li>
+										<?php endforeach; ?>
+									</ul>
+								<?php endif; ?>
+								<?php if ( $item['text'] || $item['results'] ) : ?>
 									<div class="cases-slide__card">
-										<p class="cases-slide__text"><?php echo esc_html( $item['text'] ); ?></p>
+										<?php if ( $item['text'] ) : ?>
+											<p class="cases-slide__text"><?php echo esc_html( $item['text'] ); ?></p>
+										<?php endif; ?>
+										<?php foreach ( $item['results'] as $result ) : ?>
+											<p class="cases-slide__result"><?php echo esc_html( $result ); ?></p>
+										<?php endforeach; ?>
 									</div>
 								<?php endif; ?>
 							</div>

@@ -1,14 +1,13 @@
 <?php
 /**
  * Site footer (Figma 3139:1682 desktop / 3129:1582 mobile): logo + menu,
- * contact-form CTA, socials + email. The "Далі буде…" cover is front-page only.
+ * contact-form CTA, socials + email.
  * The contact form itself lives in the off-canvas drawer (partials/parts/contact-drawer.php).
  *
  * @package Vite_Starter
  */
 
 $starter_footer = array(
-	'cover'   => starter_get_option( 'cover' ),
 	'mail'    => starter_get_option( 'mail' ),
 	'socials' => starter_get_option( 'socials' ),
 );
@@ -61,23 +60,6 @@ $starter_footer_menu = has_nav_menu( 'menu-footer' ) ? 'menu-footer' : 'menu-mai
 				</div>
 			</div>
 		</div>
-
-		<?php if ( is_front_page() ) : ?>
-			<div class="footer__cover">
-				<div class="container footer__container">
-					<div class="frame footer__cover-frame">
-						<div class="footer__cover-text">
-							<?php esc_html_e( 'Далі буде...', 'vite-starter' ); ?>
-						</div>
-						<div class="footer__cover-image glitch" style="--footer-cover-image: url('<?php echo esc_url( (string) wp_get_attachment_image_url( $starter_footer['cover'], 'full' ) ); ?>');">
-							<div class="glitch__channel glitch__channel--r"></div>
-							<div class="glitch__channel glitch__channel--g"></div>
-							<div class="glitch__channel glitch__channel--b"></div>
-						</div>
-					</div>
-				</div>
-			</div>
-		<?php endif; ?>
 	</footer>
 	</div>
 	<?php get_template_part( 'partials/parts/contact-drawer' ); ?>

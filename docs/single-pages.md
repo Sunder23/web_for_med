@@ -61,9 +61,9 @@ Run: `MSYS_NO_PATHCONV=1 docker compose -f docker/compose.yml run --rm wpcli wp 
 
 | Order | Part | Partial |
 |-------|------|---------|
-| 1 | Utility bar (sticky): `/*CASE: {project_name} */` label + `Section: NN/MM` counter | `partials/parts/case-single.php` |
-| 2 | Intro: H1 (`the_title()`), lead, image (`full`, eager, `fetchpriority="high"`) or the theme placeholder | ″ |
-| 3 | Project details sidebar (`dl`) | ″ |
+| 1 | Utility bar (sticky): `/*CASE: {client} */` label + `Section: NN/MM` counter | `partials/parts/case-single.php` |
+| 2 | Intro: H1 (`the_title()`) only — no lead, no image (the featured image is used only by the previews) | ″ |
+| 3 | Project details sidebar (`dl`), last row «Хто робив»: the ACF repeater `case_team` (member = a WP user with the `user_avatar` field, role on the project), one `partials/parts/post-author.php` line per member with the role as `note` (`show_date => false`); skipped when empty | ″ |
 | 4 | Post content in `.entry-content.case-single__content` | ″ (`the_content()`) |
 | 5 | Prev / next strip (loops at the ends, titles hidden on phones) | `partials/parts/case-nav.php` |
 
@@ -73,15 +73,15 @@ Data (`starter_get_case_single_data()` in `configure/helpers/get-case-single-dat
 
 | Field | Source | Fallback |
 |-------|--------|----------|
-| Label `project_name` | ACF `case_intro.project_name` | `case_intro.client` → post title |
-| Lead | ACF `case_intro.text` (wysiwyg) | `case_hero.subtitle` |
-| Intro image | ACF `case_intro.image` | featured image → placeholder `starter_get_case_placeholder_image()` (`static/images/case-placeholder.webp`, 783×573, "Case file is rendering"), only when the case has a lead or content. The cases archive slider uses the same placeholder for a case without `case_archive.cover` and featured image |
-| Deliverables / Technology / Status | taxonomies `case_deliverable`, `case_technology`, `case_status` (`configure/taxonomies/`, hierarchical, no public URLs); terms by name, Status — first term | skipped |
-| Duration, Live Project | ACF `case_details.duration`, `case_details.live_url` + `live_label` (default "View Website") | skipped |
+| Label `client` | ACF `case_details.client` (tab «Сторінка») | post title (`WARN [case-single] no client`) |
+| Deliverables / Technology / Галузь / Status | taxonomies `case_deliverable`, `case_technology`, `case_industry`, `case_status` (`configure/taxonomies/`, hierarchical, no public URLs); terms by name, Status — first term | skipped |
+| Duration, Live Project | ACF `case_details.duration`, `case_details.live_url` (plain text: `https://` is prepended when the scheme is missing) + `live_label` (default "View Website") | skipped |
 
-The counter total is 1 (intro) + the content H2s. `assets/src/js/components/sectionCounter.js` (shared with the blog post) updates the current section on scroll: the last section whose top passed the upper third of the viewport, the last one at the page bottom. Content headings from `tablet`: H2 36px, H2 with the block style `chapter` 38px, H3 36px (50px above, 28px below; 28px between a chapter and its first H3). Phones (Figma `3589:6018`): H1 26/1.05, H2 20/1.25, chapter 24/1.25, H3 20/1.25, 24px heading → text, lead 18/23, text 16/23. Content images and galleries with a caption sit on a light panel; images in a gallery share one height (`caseGalleries.js` sets `--case-ratio` per image). `case_faq` and `case_cta` are kept in the field group but not rendered; `case_hero.subtitle` is still used by the cases archive.
+Every case field has an instruction «Виводиться: …» in the editor. Tab «Картка кейсу» (`case_card`) feeds only the previews: `short_description` (home card) and `archive_description` (/cases/) fall back to each other (`starter_get_case_card()` in `configure/helpers/get-case-archive-item.php`), `result_1` / `result_2` are shown only on the home card. The cases archive uses the featured image, or the placeholder `starter_get_case_placeholder_image()` (`static/images/case-placeholder.webp`) without one.
 
-Content scripts: `scripts/update-promedi-case.php` (block styles, phone 404 image) and `scripts/update-khmilclinic-case.php` (full refill of the Khmilclinic case from Figma `3402:462`: media, ACF intro/details, terms, block content; dry run by default, `apply` to write, original content in `_khmilclinic_content_backup`).
+The counter total is 1 (intro) + the content H2s. `assets/src/js/components/sectionCounter.js` (shared with the blog post) updates the current section on scroll: the last section whose top passed the upper third of the viewport, the last one at the page bottom. Content headings from `tablet`: H2 36px, H2 with the block style `chapter` 38px, H3 36px (50px above, 28px below; 28px between a chapter and its first H3). Phones (Figma `3589:6018`): H1 26/1.05, H2 20/1.25, chapter 24/1.25, H3 20/1.25, 24px heading → text, lead 18/23, text 16/23. Content images and galleries with a caption sit on a light panel; images in a gallery share one height (`caseGalleries.js` sets `--case-ratio` per image). The «Блок із закликом» group style (`is-style-callout`) is styled for cases and blog posts alike (`components/_callout.scss`).
+
+Old fields (`case_intro`, `case_hero`, `case_archive`, `case_done`, FAQ, CTA) were removed in December 2026; `scripts/migrate-case-fields.php` moves their data (dry run by default, `apply` to write; old meta is kept). Content scripts (historical, they write the old fields): `scripts/update-promedi-case.php` (block styles, phone 404 image) and `scripts/update-khmilclinic-case.php` (full refill of the Khmilclinic case from Figma `3402:462`: media, ACF intro/details, terms, block content; dry run by default, `apply` to write, original content in `_khmilclinic_content_backup`).
 
 Prev / next for both strips comes from `starter_get_adjacent_posts()` (`configure/helpers/get-adjacent-posts.php`).
 

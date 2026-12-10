@@ -9,6 +9,7 @@ $starter_taxonomies = array(
 	'case-deliverable.php',
 	'case-technology.php',
 	'case-status.php',
+	'case-industry.php',
 );
 
 foreach ( $starter_taxonomies as $starter_taxonomy ) {

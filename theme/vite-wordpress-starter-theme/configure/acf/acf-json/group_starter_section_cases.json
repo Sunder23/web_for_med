@@ -28,7 +28,7 @@
             "name": "cases",
             "aria-label": "",
             "type": "relationship",
-            "instructions": "Порожньо — усі опубліковані кейси, нові першими. У слайді: назва кейсу і поле «Що зроблено» (вкладка «Анонс» кейсу).",
+            "instructions": "Порожньо — усі опубліковані кейси, нові першими. У слайді: назва кейсу, поле «Що зроблено» (вкладка «Анонс» кейсу) і фон — зображення запису кейсу.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -53,32 +53,6 @@
             "elements": "",
             "bidirectional": 0,
             "bidirectional_target": []
-        },
-        {
-            "key": "field_starter_section_cases_bg_image",
-            "label": "Bg Image",
-            "name": "bg_image",
-            "aria-label": "",
-            "type": "image",
-            "instructions": "",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "return_format": "id",
-            "library": "all",
-            "min_width": "",
-            "min_height": "",
-            "min_size": "",
-            "max_width": "",
-            "max_height": "",
-            "max_size": "",
-            "mime_types": "",
-            "allow_in_bindings": 0,
-            "preview_size": "medium"
         }
     ],
     "location": [
@@ -86,7 +60,7 @@
             {
                 "param": "block",
                 "operator": "==",
-                "value": "acf/section-cases"
+                "value": "acf\/section-cases"
             }
         ]
     ],

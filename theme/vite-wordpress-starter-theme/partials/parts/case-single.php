@@ -1,8 +1,8 @@
 <?php
 /**
  * Single case body (Figma 3061:891 / 3402:462 desktop, 3124:1383 mobile): utility bar with
- * the /*CASE: project_name*\/ label and the "Section: NN/MM" counter, then the intro (title,
- * lead, image or the theme placeholder), the "project metadata" sidebar and the content.
+ * the /*CASE: client*\/ label and the "Section: NN/MM" counter, then the intro (H1 only),
+ * the "project metadata" sidebar (incl. «Хто робив»: the case_team members with their roles) and the content.
  *
  * One sidebar in the DOM: the grid areas put it between the intro and the content on
  * mobile and into a left column (not sticky) from `tablet`. Uses the current loop post.
@@ -20,7 +20,7 @@ $case_total = (int) $case_data['sections_total'];
 ?>
 <div class="case-single__bar">
 	<div class="case-single__bar-inner">
-		<span class="case-single__label">/*CASE: <?php echo esc_html( $case_data['project_name'] ); ?> */</span>
+		<span class="case-single__label">/*CASE: <?php echo esc_html( $case_data['client'] ); ?> */</span>
 		<?php if ( $case_total > 1 ) : ?>
 			<p class="case-single__counter" data-section-counter>
 				<?php esc_html_e( 'Section', 'vite-starter' ); ?>: <span data-section-current>01</span>/<span data-section-total><?php echo esc_html( str_pad( (string) $case_total, 2, '0', STR_PAD_LEFT ) ); ?></span>
@@ -33,43 +33,9 @@ $case_total = (int) $case_data['sections_total'];
 	<div class="frame case-single__grid">
 		<header class="case-single__intro">
 			<?php the_title( '<h1 class="case-single__title">', '</h1>' ); ?>
-
-			<?php if ( '' !== $case_data['intro_html'] ) : ?>
-				<div class="case-single__lead"><?php echo wp_kses_post( $case_data['intro_html'] ); ?></div>
-			<?php endif; ?>
-
-			<?php if ( $case_data['image_id'] ) : ?>
-				<figure class="case-single__image">
-					<?php
-					echo wp_get_attachment_image(
-						$case_data['image_id'],
-						'full',
-						false,
-						array(
-							'class'         => 'case-single__img',
-							'loading'       => 'eager',
-							'fetchpriority' => 'high',
-							'sizes'         => '(min-width: 1024px) 880px, 100vw',
-						)
-					);
-					?>
-				</figure>
-			<?php elseif ( $case_data['placeholder'] ) : ?>
-				<figure class="case-single__image">
-					<img
-						class="case-single__img case-single__img--placeholder"
-						src="<?php echo esc_url( $case_data['placeholder']['url'] ); ?>"
-						width="<?php echo esc_attr( (string) $case_data['placeholder']['width'] ); ?>"
-						height="<?php echo esc_attr( (string) $case_data['placeholder']['height'] ); ?>"
-						alt=""
-						loading="eager"
-						decoding="async"
-					>
-				</figure>
-			<?php endif; ?>
 		</header>
 
-		<?php if ( $case_data['details'] ) : ?>
+		<?php if ( $case_data['details'] || $case_data['team'] ) : ?>
 			<aside class="case-single__meta" aria-label="<?php esc_attr_e( 'Деталі проєкту', 'vite-starter' ); ?>">
 				<dl class="case-single__details">
 					<?php foreach ( $case_data['details'] as $case_detail ) : ?>
@@ -84,6 +50,30 @@ $case_total = (int) $case_data['sections_total'];
 							</dd>
 						</div>
 					<?php endforeach; ?>
+					<?php if ( $case_data['team'] ) : ?>
+						<div class="case-single__detail case-single__detail--team">
+							<dt class="case-single__detail-label"><?php esc_html_e( 'Хто робив', 'vite-starter' ); ?></dt>
+							<dd class="case-single__detail-value">
+								<ul class="case-single__team">
+									<?php foreach ( $case_data['team'] as $case_member ) : ?>
+										<li class="case-single__member">
+											<?php
+											get_template_part(
+												'partials/parts/post-author',
+												null,
+												array(
+													'author' => $case_member,
+													'note' => $case_member['role'],
+													'show_date' => false,
+												)
+											);
+											?>
+										</li>
+									<?php endforeach; ?>
+								</ul>
+							</dd>
+						</div>
+					<?php endif; ?>
 				</dl>
 			</aside>
 		<?php endif; ?>

@@ -1,39 +1,35 @@
 # Research
 
-Updated: 2026-11-25 16:27
+Updated: 2026-12-10 18:00
 Status: active
 
 ## Active Summary (input for /aif-plan)
 
 <!-- aif:active-summary:start -->
-Topic: Cases archive (/cases/) slider rework after designer feedback — looped slider, footer hint zone, description reel
-Goal: Desktop slider mode becomes an endless vertical loop decoupled from the footer; the main section always fills the screen; a bottom hover zone offers (and on wheel-down performs) a scroll to the footer; the description switches with the same reel animation as the title.
+Topic: Web4Med — case fields cleanup, single case page, cases archive "blog" mode, small fixes (client list, Dec 2026)
+Goal: One clear set of case fields (each labelled with where it is shown), single case = H1 + sidebar + content, home case cards with optional results, a blog-like /cases/ layout behind a toggle, blog 12 posts, phone in the footer.
 Constraints:
-- Scope: slider mode only (`SLIDER_QUERY` = min-width 1024px and min-height 520px). Lane mode (phones / low screens) and static mode stay as they are.
-- Only 3 published cases right now (Doctor Blago, Promedi, "великий сайт"); Doctor Blago has no description.
-- Swiper 12.1.4; loop mode rearranges slides (no clones); slider has `overflow: visible`, `centeredSlides`, `slidesPerView: 'auto'`.
-- Lenis is off on /cases/ (smoothScroll.js); headerAutoHide.js stays as is.
-- SCSS rules: mobile first via `breakpoint()`, nesting ≤ 3, BEM, `is-*` for JS states.
+- Theme rules: starter_ prefix, vite-starter domain, SCSS mobile first / BEM / nesting <= 3. ACF JSON lives in configure/acf/acf-json (theme/acf-json is NOT a load point).
+- Existing case data must survive: WP-CLI migration script in scripts/ (dry run by default, `apply` writes); run the dry run on prod first.
+- The front page (December redesign) is done: do not redesign it, only add results + industry to the case cards.
 Decisions:
-- Loop: the existing vertical slider, just looped (1 → 2 → 3 → 1 and back). No coupling to the footer anymore.
-- Footer: always in the normal flow below the slider section. The main (slider) section is never shrunk — remove `setFooter` / `settleFooter` / `is-footer-hidden` / `is-footer-moving` / `.site-content` padding-bottom animation, the inline `is-footer-hidden` script in cases-archive.php and the `atLastCase` "end" gates.
-- Bottom zone: an overlay over the bottom 15–20% of the screen. Pointer in the zone → show a "go to footer" hint (no design spec — styled with the site's common styles: caption typography like `/*CASE ARCHIVE*/`, ↓ arrow). Wheel DOWN in the zone → smooth page scroll to the footer instead of switching the case.
-- Footer → up: plain page scroll back up; the case index is untouched, so the user lands on the last viewed case and the loop works again. Keep the trackpad-inertia guard (`scrollGesture`) so the return gesture doesn't also switch a case.
-- Description: same reel as the title (track slides in step with covers, blur-fade on items, same speed/easing). Reel window height follows the active item for now. Empty item for a case without a description. "Читати кейс" button sits below the reel, not inside it, and only swaps its href.
-- Reel edge crossing (3 → 1, 1 → 3): add clones (last item before the first, first after the last) to both reels; animate one step to the clone, then jump without transition to the real item — text moves in the same direction as the covers. One shared helper for both reels.
-- Fixed title height ("as for Promedi"): POSTPONED, not in this task.
-Proposed defaults (not contradicted by the user; confirm during planning):
-- The overlay is visual only (`pointer-events: none`), the zone is detected by pointer Y, so the NEXT fragment / "Читати кейс" in the zone stay clickable.
-- Wheel UP in the zone switches to the previous case as usual (only down is overridden).
-- Start case 01 (PREV fragment is always present in a loop; drop `SLIDER_START`).
-- No fine pointer (iPad landscape in slider mode): the hint is always visible and works as a button; keyboard `End` → footer, arrows switch cases; footer `focusin` keeps working.
-Open questions:
-- Swiper loop with only 3 slides + centered + auto width + visible overflow: likely visible slide jumps / "not enough slides" — probably render covers twice when count < ~5 and map `realIndex % count` (spike first).
-- Hint text/wording (UA), exact zone height (15 vs 20%).
-Success signals: wheel cycles cases endlessly both ways; title + description reels always move with the covers (also across the edge); section height never changes; hovering the bottom zone shows the hint, wheel-down there scrolls to the footer, scrolling up returns to the same case and the loop resumes; no inertia double-switch; iPad/keyboard can reach the footer.
-Next step: `/aif-plan` for the cases archive rework (start with a loop spike on 3 cases).
-Files: theme/vite-wordpress-starter-theme/assets/src/js/components/casesArchive.js, assets/src/scss/components/_cases-archive.scss, partials/parts/cases-archive.php, docs/single-pages.md (cases section).
-(Previous summary — ChatGPT cover image prompts — details remain in Session 2026-10-08 18:38.)
+PLAN 1 — case fields + single case (group_6ba8f99a.json, helpers get-case-single-data.php / get-case-archive-item.php, partials/parts/case-single.php, template-parts/blocks/section-cases.php):
+- Tab "Картка кейсу": Короткий опис (1–2 sentences) → home case card; Опис для архіву (longer) → /cases/ (FINAL PRODUCT block). Mutual fallback: if one is empty the other is shown in both places; both empty → nothing. (Short→home / long→archive chosen by card size; swapping is trivial if the old tasks said otherwise.)
+- Результат 1 / Результат 2 (optional, one sentence each, e.g. "+50% CTR") → only the home card, bold, separate lines under the description; empty → nothing. Not on the archive.
+- Tab "Сторінка": Клієнт (one field, merges Клієнт + Назва проєкту) → /*CASE: …*/ label; Тривалість; Посилання + текст посилання.
+- New taxonomy "Галузь", multiple terms allowed, short names: Стоматологія, Репродуктологія, Естетична медицина, Лікування залежностей, Реабілітаційні центри, Багатопрофільні клініки, Приватні кабінети → tags on home + archive cards, a row in the single sidebar (also the 2nd filter in PLAN 2).
+- Image: the featured image only, used only in previews (home card, archive; the archive keeps its placeholder). Not shown on the single case at all (no placeholder there either).
+- Every field gets an instruction "Виводиться: …".
+- Delete: the whole "Архів" tab (title = duplicate of the post title, description, cover), Hero (subtitle), Анонс (case_done — already rendered nowhere), FAQ and CTA (rendered nowhere), Інтро → text/image, Назва проєкту. Migration: case_archive.description / case_hero.subtitle → Опис для архіву; project_name/client → Клієнт.
+- Single case: only H1 on top (no lead, no image), then the content. Sidebar keeps Deliverables / Technology / Status / Тривалість / Посилання and adds Галузь + "Хто робив" (author avatar + name like the blog, partials/parts/post-author.php; add 'author' support to the cases CPT).
+- Form: content callout blocks (core/group is-style-callout + button href="#contact-form") already open the drawer (contactDrawer.js selector a[href$="#contact-form"]); their styles exist only under .post-single__content (_post-single.scss:332) — make them work in .case-single__content too.
+- "Помилка валідації" on publish: no required fields; likely the ACF `url` field case_details.live_url rejecting a value without a scheme (ACF validates only on publish, drafts save). Make it a text field and prepend https:// on output.
+PLAN 2 — /cases/ "blog" mode: grid 3 per row like the blog, industry tags over each card, filters in two rows (тип робіт = case_deliverable, галузь). Built now, switched on by a Theme Options toggle (like cases_links_enabled); the current slider stays the default.
+PLAN 3 — small: blog 12 posts per page (configure/theme-hooks/blog-query.php:24, check blogLoadMore); phone +380 97 919 06 69 as text in the footer next to the email (new Theme Options field).
+Dropped: Facebook, messenger/Instagram icons (the user added a floating widget himself), feedback widget, home redesign edits, "two headings on home", old Trello TZ items.
+Open questions: none blocking. Verify on prod: field values before migration; reproduce the validation error.
+Success signals: admin shows only the listed fields with "Виводиться" hints; publishing a case with a bare domain works; single case = H1 + sidebar (industry, author) + content with styled callouts that open the form; home cards show description + optional bold results + industry; the archive shows one description with fallback; blog shows 12; phone in the footer.
+Next step: /aif-plan full for PLAN 1, then PLAN 2; PLAN 3 can be fast.
 <!-- aif:active-summary:end -->
 
 ## Sessions
@@ -158,4 +154,50 @@ Links (paths):
 - theme/vite-wordpress-starter-theme/assets/src/scss/components/_cases-archive.scss
 - theme/vite-wordpress-starter-theme/partials/parts/cases-archive.php
 - theme/vite-wordpress-starter-theme/assets/src/js/components/headerAutoHide.js
+### 2026-12-10 18:00 — Web4Med client list: cases admin, single case, archive, misc
+What changed:
+- Mapped every case ACF field to its output; FAQ, CTA and Анонс are rendered nowhere; Архів title duplicates the post title.
+- Settled the field set, single case layout, archive toggle, footer phone, blog 12; dropped Facebook, messenger icons, feedback widget, home edits.
+- Replaced the Active Summary (cases archive slider rework, 2026-11-25); the previous one is kept below.
+Key notes:
+- Callout CTA blocks already trigger the drawer; only their styles are post-only.
+- Validation error hypothesis: ACF url field live_url (not reproduced locally).
+- Local cases: 611, 579, 566, 565, 276, 275 published; 612, 613, 277 drafts.
+Links (paths):
+- theme/vite-wordpress-starter-theme/configure/acf/acf-json/group_6ba8f99a.json
+- theme/vite-wordpress-starter-theme/configure/helpers/get-case-single-data.php, get-case-archive-item.php
+- theme/vite-wordpress-starter-theme/partials/parts/case-single.php, cases-archive.php, post-author.php
+- theme/vite-wordpress-starter-theme/template-parts/blocks/section-cases.php
+- theme/vite-wordpress-starter-theme/assets/src/scss/components/_post-single.scss (callout)
+- theme/vite-wordpress-starter-theme/configure/theme-hooks/blog-query.php, footer.php
+Previous Active Summary (archived):
+Topic: Cases archive (/cases/) slider rework after designer feedback — looped slider, footer hint zone, description reel
+Goal: Desktop slider mode becomes an endless vertical loop decoupled from the footer; the main section always fills the screen; a bottom hover zone offers (and on wheel-down performs) a scroll to the footer; the description switches with the same reel animation as the title.
+Constraints:
+- Scope: slider mode only (`SLIDER_QUERY` = min-width 1024px and min-height 520px). Lane mode (phones / low screens) and static mode stay as they are.
+- Only 3 published cases right now (Doctor Blago, Promedi, "великий сайт"); Doctor Blago has no description.
+- Swiper 12.1.4; loop mode rearranges slides (no clones); slider has `overflow: visible`, `centeredSlides`, `slidesPerView: 'auto'`.
+- Lenis is off on /cases/ (smoothScroll.js); headerAutoHide.js stays as is.
+- SCSS rules: mobile first via `breakpoint()`, nesting ≤ 3, BEM, `is-*` for JS states.
+Decisions:
+- Loop: the existing vertical slider, just looped (1 → 2 → 3 → 1 and back). No coupling to the footer anymore.
+- Footer: always in the normal flow below the slider section. The main (slider) section is never shrunk — remove `setFooter` / `settleFooter` / `is-footer-hidden` / `is-footer-moving` / `.site-content` padding-bottom animation, the inline `is-footer-hidden` script in cases-archive.php and the `atLastCase` "end" gates.
+- Bottom zone: an overlay over the bottom 15–20% of the screen. Pointer in the zone → show a "go to footer" hint (no design spec — styled with the site's common styles: caption typography like `/*CASE ARCHIVE*/`, ↓ arrow). Wheel DOWN in the zone → smooth page scroll to the footer instead of switching the case.
+- Footer → up: plain page scroll back up; the case index is untouched, so the user lands on the last viewed case and the loop works again. Keep the trackpad-inertia guard (`scrollGesture`) so the return gesture doesn't also switch a case.
+- Description: same reel as the title (track slides in step with covers, blur-fade on items, same speed/easing). Reel window height follows the active item for now. Empty item for a case without a description. "Читати кейс" button sits below the reel, not inside it, and only swaps its href.
+- Reel edge crossing (3 → 1, 1 → 3): add clones (last item before the first, first after the last) to both reels; animate one step to the clone, then jump without transition to the real item — text moves in the same direction as the covers. One shared helper for both reels.
+- Fixed title height ("as for Promedi"): POSTPONED, not in this task.
+Proposed defaults (not contradicted by the user; confirm during planning):
+- The overlay is visual only (`pointer-events: none`), the zone is detected by pointer Y, so the NEXT fragment / "Читати кейс" in the zone stay clickable.
+- Wheel UP in the zone switches to the previous case as usual (only down is overridden).
+- Start case 01 (PREV fragment is always present in a loop; drop `SLIDER_START`).
+- No fine pointer (iPad landscape in slider mode): the hint is always visible and works as a button; keyboard `End` → footer, arrows switch cases; footer `focusin` keeps working.
+Open questions:
+- Swiper loop with only 3 slides + centered + auto width + visible overflow: likely visible slide jumps / "not enough slides" — probably render covers twice when count < ~5 and map `realIndex % count` (spike first).
+- Hint text/wording (UA), exact zone height (15 vs 20%).
+Success signals: wheel cycles cases endlessly both ways; title + description reels always move with the covers (also across the edge); section height never changes; hovering the bottom zone shows the hint, wheel-down there scrolls to the footer, scrolling up returns to the same case and the loop resumes; no inertia double-switch; iPad/keyboard can reach the footer.
+Next step: `/aif-plan` for the cases archive rework (start with a loop spike on 3 cases).
+Files: theme/vite-wordpress-starter-theme/assets/src/js/components/casesArchive.js, assets/src/scss/components/_cases-archive.scss, partials/parts/cases-archive.php, docs/single-pages.md (cases section).
+(Previous summary — ChatGPT cover image prompts — details remain in Session 2026-10-08 18:38.)
+
 <!-- aif:sessions:end -->

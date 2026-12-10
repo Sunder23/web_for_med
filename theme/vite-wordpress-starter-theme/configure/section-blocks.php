@@ -28,6 +28,7 @@ function starter_get_section_slugs() {
 		'cases',
 		'process',
 		'why',
+		'testimonials',
 		'about-intro',
 		'team',
 		'owner-cta',

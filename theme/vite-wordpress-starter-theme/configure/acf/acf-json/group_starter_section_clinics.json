@@ -71,6 +71,24 @@
                     "prepend": "",
                     "append": "",
                     "parent_repeater": "field_3aa2d5b3"
+                },
+                {
+                    "key": "field_starter_section_clinics_items_link",
+                    "label": "Link",
+                    "name": "link",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "Сторінка напрямку. Порожньо — пункт без посилання.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_3aa2d5b3"
                 }
             ]
         },

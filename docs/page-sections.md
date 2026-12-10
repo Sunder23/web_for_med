@@ -39,18 +39,20 @@ Single CPT, blog and archive templates (`single*.php`, `home.php`, `archive-*.ph
 
 ## Current sections (front page)
 
+Order since the December 2026 redesign (Figma desktop 3674:757, `scripts/update-home-december.php`): the `quote` block is no longer on the page (the section type still exists), and the footer has no "Далі буде…" cover any more.
+
 | Slug | Contents | Script |
 |------|----------|--------|
 | `home-hero` | Hero with glitch image (`image` desktop, `image_mobile` below `mobile`, falls back to `image`; a fixed 630×380 from `notebook`, 380px high and column-wide on `tablet`); primary CTA opens the contact drawer | `heroTitle` (title scramble) |
-| `clinics` | Clinics grid 3×2 + aside (2 columns on phones, aside full width) | — |
-| `quote` | Centred quote text | — |
-| `problems-solutions` | Problems cards + banner text + solutions with 50px icons (static flow; problems and solutions rows are 420px tall from `tablet`). Card content slides up from the card edge when it enters the viewport (`components/cardReveal.js`, as on prjctr.com: 1s `cubic-bezier(0.5, 0, 0, 1)`, 0.1s step between cards of a row, starts at 30% visible, once; skipped with reduced motion) | `section-problems-solutions.js` |
+| `clinics` | Clinics grid 3×2 + aside; each item links to its direction page (`link`, optional) (2 columns on phones, aside full width) | — |
+| `problems-solutions` | Banner text (light, framed) + solutions with 50px icons (static flow; the solutions row is 420px tall from `tablet`). The problems row was removed in December 2026. Card content slides up from the card edge when it enters the viewport (`components/cardReveal.js`, as on prjctr.com: 1s `cubic-bezier(0.5, 0, 0, 1)`, 0.1s step between cards of a row, starts at 30% visible, once; skipped with reduced motion) | `section-problems-solutions.js` |
 | `services` | Centred title, services accordion with image (image is not sticky on phones) | accordion + glitch image |
-| `cases` | Cases slider (Swiper, dot pagination on phones) | `casesSlider` |
+| `cases` | Cases slider (Swiper, dot pagination on phones); cards link to the case while Theme Options → Cases → «Посилання на кейси» is on; each card's background is the case's featured image (navy while it has none, `WARN [section-cases] no featured image`) | `casesSlider` |
 | `process` | Process title + steps with 50px icons (anchor `#process`); optional `title_mobile` replaces the title below 766px | — |
 | `why` | Chat + reasons (title inside the reasons column) | `whySection` |
+| `testimonials` | «Співпраця очима клієнтів»: repeater `items` (`company`, `text`, `avatar`, `name`, `role`) over the `.grid-lines` grid (12.5px cells on phones, 45px from `mobile`); 1 / 2 (`mobile`) / 3 (`tablet`) cards per view (Swiper); arrows from `tablet`, dots below it (hidden by Swiper when everything fits). Rows without text are skipped with a `WARN`. Figma desktop 3674:1605, mobile 3691:1265 | `testimonialsSlider` |
 
-The `cases` card text is the same description as on the cases archive (`starter_get_case_archive_item()`: `case_archive.description` → `case_hero.subtitle`); a case without it gets no card and logs `WARN [section-cases] no description for case <ID>`. The `cases` and `why` section titles fade in with AOS (`data-aos="fade-in"`, 600ms) like the other front-page titles.
+The `cases` card shows the case's «Короткий опис» (`case_card.short_description`, falling back to «Опис для архіву»; `starter_get_case_card()`), then «Результат 1 / 2» in bold, one per line; the «Галузь» terms (`case_industry`) are chips over the top of the card image. Without text and results there is no card box (`WARN [section-cases] no description for case <ID>`). The `cases` and `why` section titles fade in with AOS (`data-aos="fade-in"`, 600ms) like the other front-page titles.
 
 Anchors `#about`, `#services`, `#cases`, `#process` are part of the markup; the menu and `activeNav` rely on them.
 
@@ -94,7 +96,7 @@ The "Послуги" page (`/services/`, Figma desktop `3534:2180`, mobile `3589
 
 The contact form is not a section and is no longer part of the footer. `partials/parts/contact-drawer.php` (rendered once from `footer.php`) shows the CF7 form from the ACF Options group `footer_contact` (Footer tab: `contact_form`; `title` / `text` override the drawer heading when filled) in an off-canvas panel: from the left on desktop, a bottom sheet on phones. `contactDrawer.js` opens it on any `[data-contact-open]` element or link ending in `#contact-form` (header CTA, mobile menu CTA, hero primary link, footer button, TOC and FAQ CTAs) and on page load when the URL hash is `#contact-form`; it closes on the close button, overlay or Esc, traps focus and pauses Lenis. If `contact_form` is empty the drawer is not rendered and `WARN [contact-drawer] footer_contact.contact_form is empty` is logged.
 
-The footer is a three-column strip (logo + menu, "Заповнити форму" button, socials + e-mail). The "Далі буде…" cover illustration is rendered on the front page only. Analytics (GTM) is configured on the "Google / GTM" tab of the same options page.
+The footer is a three-column strip (logo + menu, "Заповнити форму" button, socials + e-mail). Analytics (GTM) is configured on the "Google / GTM" tab of the same options page.
 
 ## Adding a section
 

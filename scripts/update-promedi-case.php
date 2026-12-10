@@ -1,5 +1,8 @@
 <?php
 /**
+ * Superseded by migrate-case-fields.php: writes the old case fields (case_archive / case_hero /
+ * case_intro / case_done) that the theme no longer reads. Kept for history; do not run.
+ *
  * Promedi case (`cases/promedi-web-development`): content tweaks for the mobile
  * design (Figma huDLClWg3dIpXyzLMuVHEs, mobile 3124:1383, desktop 3061:891).
  *

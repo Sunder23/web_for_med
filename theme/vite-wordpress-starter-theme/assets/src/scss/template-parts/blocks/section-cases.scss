@@ -127,7 +127,7 @@
   }
 }
 
-// Swiper container (.swiper) with the shared background image.
+// Swiper container (.swiper).
 .cases-slider {
   overflow: hidden;
   position: relative;
@@ -151,20 +151,6 @@
   // .swiper-wrapper
   &__track {
     display: flex;
-  }
-
-  &__background {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    height: calc(100% - 170px);
-    object-fit: cover;
-    display: none;
-
-    @include breakpoint(mobile) {
-      display: block;
-    }
   }
 }
 
@@ -215,27 +201,35 @@
     }
   }
 
-  // Phones show this slide's crop of the shared background (--case-bg-*).
+  // Background: the case's featured image (.cases-slide__bg); navy while
+  // a case has none.
   &__visual {
+    position: relative;
     display: flex;
-    align-items: center;
+    // Cards start at the same height whatever their length (results make some taller);
+    // the top inset leaves room for the Галузь tags.
+    align-items: flex-start;
     height: 320px;
-    padding: 16px 20px;
-    background-image: var(--case-bg-mobile);
-    background-position: var(--case-bg-position);
-    background-size: cover;
-    background-repeat: no-repeat;
+    padding: 56px 20px 16px;
+    overflow: hidden;
+    background: var(--c-banner);
 
-    // From mobile up the shared .cases-slider__background shows through.
     @include breakpoint(mobile) {
       height: 380px;
-      // Figma 05: the card is centred between an 80px top and 20px bottom inset.
       padding: 80px 40px 20px;
-      background: none;
     }
   }
 
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   &__card {
+    position: relative;
     background: #fbfdff;
     border: var(--border);
     border-radius: var(--radius);
@@ -262,12 +256,69 @@
     }
   }
 
-  // "Що зроблено" is limited to 200 characters in ACF; the clamp is a safety net.
+  // Short description: 6 lines at most.
   &__text {
     display: -webkit-box;
     overflow: hidden;
     margin: 0;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 6;
+  }
+
+  // Results (case_card.result_1 / result_2): bold, one per line under the text.
+  &__result {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--c-dark);
+
+    @include breakpoint(mobile) {
+      font-size: 18px;
+    }
+  }
+
+  &__result + &__result {
+    margin-top: 8px;
+  }
+
+  &__text + &__result {
+    margin-top: 14px;
+
+    @include breakpoint(mobile) {
+      margin-top: 18px;
+    }
+  }
+
+  // Галузь tags (mixed with .tag): chips over the top edge of the visual.
+  &__tags {
+    position: absolute;
+    top: 16px;
+    left: 20px;
+    right: 20px;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    // Phones: the same centred 290px column as the card, so their left edges line up.
+    max-width: 290px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+
+    @include breakpoint(mobile) {
+      top: 20px;
+      left: 40px;
+      right: 40px;
+      max-width: none;
+    }
+  }
+
+  &__tag {
+    padding: 5px 8px;
+    border-radius: var(--radius);
+    background: #fbfdff;
+    font-size: 11px;
+    color: var(--c-blue);
   }
 }

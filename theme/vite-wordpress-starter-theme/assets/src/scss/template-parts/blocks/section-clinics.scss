@@ -50,6 +50,12 @@
     font-weight: 500;
     line-height: 1.2;
     color: var(--c-grey);
+    transition: color 0.3s ease-in-out;
+
+    // Item linked to its direction page (ACF `link`).
+    &[href]:hover {
+      color: var(--c-blue);
+    }
 
     @include breakpoint(mobile) {
       gap: 8px;

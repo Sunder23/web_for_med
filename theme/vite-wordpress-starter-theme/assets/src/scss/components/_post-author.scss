@@ -44,6 +44,19 @@
         white-space: nowrap;
     }
 
+    // Name + note (the role on a case, «Хто робив»), one under the other.
+    &__text {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    &__note {
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--c-caption);
+    }
+
     &__date {
         flex-shrink: 0;
         font-size: 12px;
