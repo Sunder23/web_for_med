@@ -37,9 +37,9 @@ wp-boilerplate/
 │   │   ├── toc.php, admin.php
 │   │   └── acf/{acf-json,acf-blocks,section-blocks}/
 │   ├── template-parts/blocks/       # section-{slug}.php section markup
-│   ├── partials/                    # breadcrumbs.php, header/{header,logo}.php, parts/* (incl. contact-drawer.php, cases-archive.php, case-single.php, case-nav.php, blog-archive.php, blog-card.php, post-author.php, post-single.php, post-related.php, clinic-dashboard.php (services hero), faq-list.php (shared FAQ accordion))
+│   ├── partials/                    # breadcrumbs.php, header/{header,logo}.php, parts/* (incl. contact-drawer.php, cases-archive.php, cases-grid.php (/cases/ grid mode), case-single.php, case-nav.php, blog-archive.php, blog-card.php, post-author.php, post-single.php, post-related.php, clinic-dashboard.php (services hero), faq-list.php (shared FAQ accordion))
 │   ├── page.php, single*.php, archive.php, archive-*.php, home.php, header.php, footer.php, 404.php
-│   ├── assets/src/js/               # main.js, single-cpt.js, single-post.js, single-case.js, cases-archive.js, blog-archive.js, components/ (smartHeader, headerAutoHide (cases archive slider), casesReel (title / description reels on /cases/), contactDrawer, teamHoverLabel, cardReveal (problems/solutions cards), sectionCounter (case + post `section: NN/MM`), blogLoadMore, postRelatedSlider, testimonialsSlider, dashboardScale / dashboardReveal (services hero), serviceList, taskPicker, …), template-parts/blocks/
+│   ├── assets/src/js/               # main.js, single-cpt.js, single-post.js, single-case.js, cases-archive.js, cases-grid.js, blog-archive.js, components/ (smartHeader, headerAutoHide (cases archive slider), casesReel (title / description reels on /cases/), caseFilters (cases grid filters), contactDrawer, teamHoverLabel, cardReveal (problems/solutions cards), sectionCounter (case + post `section: NN/MM`), blogLoadMore, postRelatedSlider, testimonialsSlider, dashboardScale / dashboardReveal (services hero), serviceList, taskPicker, …), template-parts/blocks/
 │   ├── assets/src/scss/             # main.scss + per-template/section entries, components/ (incl. _grid-lines, _clinic-dashboard, _task-chip, _callout (blog post + case content)), mixins/
 │   ├── assets/dist/                 # Vite build output (gitignored)
 │   ├── static/                      # fonts/ (Fixel, GruntGrotesk-Bold.woff2), images/home/*.svg (section icons), images/case-placeholder.webp (single case image placeholder), images/icons/arrow-{prev,next}.svg («Актуальні теми» slider), images/icons/arrow-more.svg (services list link row), images/icons/arrow-down.svg (cases archive «До контактів», inlined)
@@ -57,7 +57,7 @@ wp-boilerplate/
 | `theme/vite-wordpress-starter-theme/functions.php` | Theme bootstrap — defines `WFB_THEME_*`, requires modules |
 | `.../configure/js-css.php` | Vite integration (`VITE_BUILD` / `VITE_DEV`, manifest, register helpers) |
 | `.../configure/section-blocks.php` | Section slugs, rendering, conditional assets |
-| `.../configure/theme-hooks/enqueue-listing-templates-assets.php` | Per-template entries (archive, blog-archive, cases-archive, single-cpt, single-case, single-post) |
+| `.../configure/theme-hooks/enqueue-listing-templates-assets.php` | Per-template entries (archive, blog-archive, cases-archive / cases-grid (`starter_is_cases_grid()`), single-cpt, single-case, single-post) |
 | `.../vite.config.js` | Flat SCSS/JS entries + `template-parts/blocks/` level |
 | `.../assets/src/js/main.js`, `.../scss/main.scss` | Global entries |
 | `docker/compose.yml` | Dev environment |

@@ -115,7 +115,7 @@ All are enqueued from `configure/theme-hooks/enqueue-listing-templates-assets.ph
 |----------|--------|--------|
 | `home.php` (posts page), `archive.php` (category, tag, date, author) | `partials/parts/blog-archive.php` (Figma `3446:656` / `3493:1082`): hero `/*blog*/` + H1 (posts page: «Досвід, помилки та несподівані відкриття»; archives: term or author name + description), grid of `blog-card` (1 → 2 columns from `mobile` → 3 from `tablet`), «Показати ще». Phones (Figma `3589:6290`): no frame lines or line above the grid, hero 40/10, label 12px, H1 26/1.05, the cards follow the hero directly | `blog-archive.scss` |
 | `archive-directions.php` | `partials/parts/archive-cpt.php` | `archive.scss` |
-| `archive-cases.php` | `partials/parts/cases-archive.php`: utility bar + vertical case slider (see [Cases archive slider](#cases-archive-slider)) | `cases-archive.scss` |
+| `archive-cases.php` | Default: `partials/parts/cases-archive.php`, utility bar + vertical case slider (see [Cases archive slider](#cases-archive-slider)). Toggle on: `partials/parts/cases-grid.php`, card grid with filters (see [Cases archive grid](#cases-archive-grid)) | `cases-archive.scss` / `cases-grid.scss` |
 | `404.php` | Big "404", heading, home/blog buttons, links to the main sections (Послуги page, cases archive, Про нас — each only when it exists; a missing services page logs `WARN [404] services page not found`) | `error-404.scss` (`starter_enqueue_404_assets`) |
 
 Blog listing details:
@@ -124,6 +124,14 @@ Blog listing details:
 - `partials/parts/blog-card.php`: cover in the `blog-card` image size (822×500, 2× of 411×250; after changing it run `wp media regenerate --image_size=blog-card --yes`), placeholder without a featured image; title up to two lines (two lines reserved so the author lines of a row align), its link stretched over the card; author line on top. `variant` `compact` is used by «Актуальні теми». CPT cards keep `post-card.php`.
 - «Показати ще» is a link to the next page (`/blog/page/2/`) and works without JS. `blogLoadMore.js` fetches that page, appends its `.blog-archive__item` cards (short fade-in), moves focus to the first new card, takes the next link or removes the button; on an error it falls back to normal navigation.
 - The hero has no `section::after` divider strip; the grid section ends with a 40px strip above the footer (`--section-gap: 40px`).
+
+### Cases archive grid
+
+Theme Options → Cases → «Архів кейсів як блог» (`cases_archive_grid`, default off) switches /cases/ from the slider to a blog-like grid (`starter_is_cases_grid()` in `enqueue-listing-templates-assets.php`; it picks the template, the `starter-cases-grid` assets, and drops the `is-cases-archive` body class, so the page scrolls normally with Lenis). The value lives in the DB and travels to prod with the migration.
+
+- Layout = the blog listing: hero `/*CASE ARCHIVE*/` + H1, `blog-archive__grid` (1 → 2 → 3 columns). Each card is `blog-card.php` with `author => false` (cover or the case placeholder, title link); the «Галузь» tags (`case_industry`) sit above the card.
+- Filters (`caseFilters.js`): rows «Тип робіт» (`case_deliverable`) and «Галузь» (`case_industry`), chips are `.task-chip` with `aria-pressed`. One choice per row («Усі» resets it), rows combine with AND, no reload or URL params. Chips come only from terms of the listed cases; a row with fewer than 2 terms is not rendered. Nothing matches → «Кейсів за цими фільтрами немає.».
+- Without JS the filter block stays `hidden` and every case is listed. All cases are on one page (`posts_per_page = -1`), no pagination.
 
 ### Cases archive slider
 
