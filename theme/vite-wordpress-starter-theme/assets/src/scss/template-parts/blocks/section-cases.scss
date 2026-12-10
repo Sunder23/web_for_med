@@ -206,15 +206,16 @@
   &__visual {
     position: relative;
     display: flex;
-    align-items: center;
+    // Cards start at the same height whatever their length (results make some taller);
+    // the top inset leaves room for the Галузь tags.
+    align-items: flex-start;
     height: 320px;
-    padding: 16px 20px;
+    padding: 56px 20px 16px;
     overflow: hidden;
     background: var(--c-banner);
 
     @include breakpoint(mobile) {
       height: 380px;
-      // Figma 05: the card is centred between an 80px top and 20px bottom inset.
       padding: 80px 40px 20px;
     }
   }
