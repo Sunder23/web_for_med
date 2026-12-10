@@ -286,7 +286,9 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin: 0;
+    // Phones: the same centred 290px column as the card, so their left edges line up.
+    max-width: 290px;
+    margin: 0 auto;
     padding: 0;
     list-style: none;
 
@@ -294,6 +296,7 @@
       top: 20px;
       left: 40px;
       right: 40px;
+      max-width: none;
     }
   }
 
