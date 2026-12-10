@@ -1,0 +1,219 @@
+@use "../../mixins/breakpoint" as *;
+
+/* ============================================================
+   TESTIMONIALS (08) — Figma desktop 3674:1605, mobile 3691:1265
+   ============================================================ */
+.testimonials {
+  border-top: var(--border);
+  position: relative;
+  z-index: 10;
+  background: var(--c-bg);
+
+  // Mixed with .container: the grid runs edge to edge on phones.
+  &__wrap {
+    width: 100%;
+    padding: 0;
+
+    @include breakpoint(mobile) {
+      padding: 0 var(--pad-x);
+    }
+  }
+
+  // Mixed with .frame. Phones: inside the page gutter, like the cases header.
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 0 var(--pad-x);
+    padding: 32px 10px;
+
+    @include breakpoint(mobile) {
+      margin: 0;
+      padding: 60px 33px;
+    }
+
+    @include breakpoint(tablet) {
+      padding: 80px 33px;
+    }
+  }
+
+  // Mixed with .section-title.
+  &__title {
+    @include breakpoint(small) {
+      font-size: 28px;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 40px;
+    }
+  }
+
+  // Prev/next arrows (31×33) from tablet up; the dots work everywhere.
+  &__nav {
+    display: none;
+    gap: 12px;
+    flex-shrink: 0;
+
+    @include breakpoint(tablet) {
+      display: flex;
+    }
+  }
+
+  &__button {
+    width: 31px;
+    height: 33px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    path {
+      transition: fill 0.3s ease;
+    }
+
+    &:hover path {
+      fill: var(--c-navy);
+    }
+
+    &.swiper-button-disabled {
+      pointer-events: none;
+    }
+
+    &.swiper-button-disabled path {
+      fill: #aebbc4;
+    }
+  }
+
+  // Mixed with .grid-lines: 12.5px cells on phones (Figma 3692:1291), 45px from tablet.
+  &__body {
+    --grid-step: 12.5px;
+
+    padding: 25px 25px 15px;
+
+    @include breakpoint(mobile) {
+      --grid-step: 45px;
+
+      padding: 47px 40px 5px;
+    }
+
+    @include breakpoint(tablet) {
+      min-height: 540px;
+      padding-bottom: 47px;
+    }
+  }
+
+  // .swiper-wrapper: cards keep their own height, top-aligned (Figma).
+  &__track {
+    align-items: flex-start;
+  }
+
+  // .swiper-slide: Swiper's own `display: block; height: 100%` stay on this
+  // wrapper, the card inside keeps its flex layout and natural height.
+  &__slide {
+    height: auto;
+  }
+
+  // Phones and tablets only; from `tablet` the arrows take over.
+  &__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 0;
+
+    @include breakpoint(tablet) {
+      display: none;
+    }
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background: var(--c-border);
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &.is-active {
+      background: var(--c-blue);
+    }
+  }
+}
+
+// One review card (inside .testimonials__slide).
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+  padding: 18px;
+  background: var(--c-bg);
+  border: var(--border);
+  border-radius: var(--radius);
+
+  @include breakpoint(mobile) {
+    padding: 32px;
+  }
+
+  &__company {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--c-dark);
+
+    @include breakpoint(mobile) {
+      font-size: 20px;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--c-grey);
+
+    @include breakpoint(mobile) {
+      font-size: 18px;
+      line-height: 1.55;
+    }
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #d9d9d9;
+  }
+
+  &__person {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--c-grey);
+  }
+
+  &__role {
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--c-caption);
+  }
+}

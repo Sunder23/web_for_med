@@ -40,10 +40,16 @@ foreach ( $case_ids as $case_id ) {
 	if ( '' === $case_text ) {
 		error_log( 'WARN [section-cases] no description for case ' . $case_id ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 	}
+	// Card background: the case's featured image.
+	$bg_id = (int) get_post_thumbnail_id( $case_id );
+	if ( ! $bg_id ) {
+		error_log( 'WARN [section-cases] no featured image for case ' . $case_id ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+	}
 	$items[] = array(
 		'title' => get_the_title( $case_id ),
 		'url'   => $cases_linked ? (string) get_permalink( $case_id ) : '',
 		'text'  => $case_text,
+		'bg_id' => $bg_id,
 	);
 }
 
@@ -69,28 +75,9 @@ if ( ! $items ) {
 			</div>
 		</div>
 		<div class="cases-slider swiper" id="casesSlider">
-			<?php
-			$image_url = wp_get_attachment_image_url( $args['bg_image'], 'full' );
-			echo wp_get_attachment_image( $args['bg_image'], 'full', '', array( 'class' => 'cases-slider__background' ) );
-			?>
 			<div class="cases-slider__track swiper-wrapper">
 
-				<?php
-				foreach ( $items as $key => $item ) :
-					switch ( $key % 3 ) {
-						case 0:
-							$position = 'left center';
-							break;
-
-						case 1:
-							$position = 'center center';
-							break;
-
-						case 2:
-							$position = 'right center';
-							break;
-					}
-					?>
+				<?php foreach ( $items as $item ) : ?>
 					<div class="cases-slide swiper-slide">
 						<?php if ( $cases_linked ) : ?>
 							<a class="cases-slide__inner" href="<?php echo esc_url( $item['url'] ); ?>">
@@ -100,9 +87,22 @@ if ( ! $items ) {
 							<div class="cases-slide__desc">
 								<h3 class="cases-slide__title"><?php echo esc_html( $item['title'] ); ?></h3>
 							</div>
-							<div class="cases-slide__visual" style="
-							--case-bg-mobile: url('<?php echo esc_url( $image_url ); ?>');
-							--case-bg-position: <?php echo esc_attr( $position ); ?>; ">
+							<div class="cases-slide__visual">
+								<?php
+								if ( $item['bg_id'] ) {
+									echo wp_get_attachment_image(
+										$item['bg_id'],
+										'large',
+										false,
+										array(
+											'class'   => 'cases-slide__bg',
+											'alt'     => '',
+											'loading' => 'lazy',
+											'sizes'   => '(min-width: 1024px) 450px, (min-width: 766px) 50vw, 100vw',
+										)
+									);
+								}
+								?>
 								<?php if ( $item['text'] ) : ?>
 									<div class="cases-slide__card">
 										<p class="cases-slide__text"><?php echo esc_html( $item['text'] ); ?></p>

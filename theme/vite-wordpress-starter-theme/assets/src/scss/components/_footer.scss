@@ -15,66 +15,6 @@
         }
     }
 
-    &__cover {
-        border-bottom: var(--border);
-        height: auto;
-        overflow: hidden;
-        background: var(--c-bg-light);
-
-        @include breakpoint(mobile) {
-            height: 320px;
-        }
-
-        @include breakpoint(tablet) {
-            height: 454px;
-        }
-    }
-
-    &__cover-frame {
-        position: relative;
-    }
-
-    // Phones: a 200px strip with a 20px caption (Figma 3180:3730).
-    &__cover-image {
-        background-image: var(--footer-cover-image);
-        background-size: cover;
-        background-position: center;
-        height: 200px;
-
-        @include breakpoint(mobile) {
-            height: 454px;
-        }
-    }
-
-    &__cover-text {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        font-family: var(--f-heading);
-        font-size: 20px;
-        font-weight: 700;
-        line-height: 1.01;
-        color: #fff;
-        opacity: 0;
-        white-space: nowrap;
-        z-index: 1;
-
-        @include breakpoint(mobile) {
-            font-size: 48px;
-        }
-
-        // Spans injected by titleScramble.js (SplitType).
-        .split-word {
-            display: inline-block;
-            white-space: nowrap;
-        }
-
-        .split-char {
-            display: inline-block;
-        }
-    }
-
     // ── Bar: brand + menu / form CTA / socials + email (Figma 3139:1682).
     // Phones and tablets stack the columns: CTA, contacts, then brand (3129:1582).
     &__bar {

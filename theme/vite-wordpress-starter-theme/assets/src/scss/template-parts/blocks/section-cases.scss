@@ -127,7 +127,7 @@
   }
 }
 
-// Swiper container (.swiper) with the shared background image.
+// Swiper container (.swiper).
 .cases-slider {
   overflow: hidden;
   position: relative;
@@ -151,20 +151,6 @@
   // .swiper-wrapper
   &__track {
     display: flex;
-  }
-
-  &__background {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    height: calc(100% - 170px);
-    object-fit: cover;
-    display: none;
-
-    @include breakpoint(mobile) {
-      display: block;
-    }
   }
 }
 
@@ -215,27 +201,34 @@
     }
   }
 
-  // Phones show this slide's crop of the shared background (--case-bg-*).
+  // Background: the case's featured image (.cases-slide__bg); navy while
+  // a case has none.
   &__visual {
+    position: relative;
     display: flex;
     align-items: center;
     height: 320px;
     padding: 16px 20px;
-    background-image: var(--case-bg-mobile);
-    background-position: var(--case-bg-position);
-    background-size: cover;
-    background-repeat: no-repeat;
+    overflow: hidden;
+    background: var(--c-banner);
 
-    // From mobile up the shared .cases-slider__background shows through.
     @include breakpoint(mobile) {
       height: 380px;
       // Figma 05: the card is centred between an 80px top and 20px bottom inset.
       padding: 80px 40px 20px;
-      background: none;
     }
   }
 
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
   &__card {
+    position: relative;
     background: #fbfdff;
     border: var(--border);
     border-radius: var(--radius);

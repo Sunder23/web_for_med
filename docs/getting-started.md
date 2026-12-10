@@ -122,7 +122,7 @@ Then open **Settings → Cloudflare Turnstile**, complete the widget and click *
 ## Verifying a refactor
 
 1. Take screenshots before (desktop 1440 / mobile 390) of `/`, `/services/`, one direction, case, `/blog/` and a blog post.
-2. Rebuild and compare after. Heights must match exactly; remaining differences should be limited to animation phases (footer glitch cover on the front page, glitch images, text scramble).
+2. Rebuild and compare after. Heights must match exactly; remaining differences should be limited to animation phases (glitch images, text scramble).
 3. Check `wp-content/debug.log` for notices.
 
 ## See Also

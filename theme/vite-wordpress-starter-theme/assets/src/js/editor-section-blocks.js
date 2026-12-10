@@ -6,9 +6,14 @@
 // up with a slider node that has no instance yet. Other section scripts
 // (reveal animations, accordions) intentionally stay front-end only.
 import { initCasesSlider } from '@js/components/casesSlider.js';
+import { initTestimonialsSlider } from '@js/components/testimonialsSlider.js';
 
 const CAROUSELS = [
 	{ block: '[data-type="acf/section-cases"]', init: initCasesSlider },
+	{
+		block: '[data-type="acf/section-testimonials"]',
+		init: initTestimonialsSlider,
+	},
 ];
 
 // Swiper instances created here; ones whose element left the DOM (preview
