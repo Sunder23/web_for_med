@@ -6,6 +6,7 @@
  * A field is written only when it is empty, holds a placeholder («Заголовок і опис буде
  * пізніше», test text) or — for the client — repeats the post title. Cases are matched by slug.
  * ICMed (draft, no confirmed facts yet) gets only the client.
+ * «Галузь» terms are assigned only to cases that have none (Promedi — orthopaedics — fits no term).
  *
  * Args:
  *   (none)  dry run — logs what would change, writes nothing;
@@ -111,6 +112,36 @@ foreach ( $fc_data as $fc_slug => $fc_groups ) {
 			if ( ! is_array( $fc_saved ) || array_intersect_key( $fc_saved, $fc_new ) != $fc_new ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual
 				WP_CLI::warning( "[fill-cases] #{$fc_post->ID} {$fc_slug} {$fc_group}: write failed" );
 			}
+		}
+	}
+}
+
+// «Галузь» (terms come from migrate-case-fields.php).
+$fc_industries = array(
+	'khmilclinic-redesign'   => 'Репродуктологія',
+	'lada-clinic'            => 'Репродуктологія',
+	'compliment'             => 'Естетична медицина',
+	'seo-rabizo-clinic'      => 'Естетична медицина',
+	'doctor-blago-local-seo' => 'Лікування залежностей',
+	'lviv-medical-center'    => 'Багатопрофільні клініки',
+);
+foreach ( $fc_industries as $fc_slug => $fc_term_name ) {
+	$fc_post = get_page_by_path( $fc_slug, OBJECT, 'cases' );
+	$fc_term = get_term_by( 'name', $fc_term_name, 'case_industry' );
+	if ( ! $fc_post || ! $fc_term ) {
+		WP_CLI::warning( "[fill-cases] {$fc_slug}: " . ( $fc_post ? "term «{$fc_term_name}» not found — run migrate-case-fields.php apply first" : 'case not found' ) );
+		continue;
+	}
+	if ( has_term( '', 'case_industry', $fc_post ) ) {
+		WP_CLI::log( "[fill-cases] #{$fc_post->ID} {$fc_slug} case_industry: skip (filled)" );
+		continue;
+	}
+	++$fc_count;
+	WP_CLI::log( "[fill-cases] #{$fc_post->ID} {$fc_slug} case_industry: " . ( $fc_apply ? 'set' : 'would set' ) . " «{$fc_term_name}»" );
+	if ( $fc_apply ) {
+		$fc_result = wp_set_object_terms( $fc_post->ID, (int) $fc_term->term_id, 'case_industry' );
+		if ( is_wp_error( $fc_result ) ) {
+			WP_CLI::warning( "[fill-cases] #{$fc_post->ID} {$fc_slug} case_industry: " . $fc_result->get_error_message() );
 		}
 	}
 }
