@@ -1,10 +1,35 @@
-// Cases grid items (partials/parts/cases-grid.php): industry tags above the blog card.
+@use "../mixins/breakpoint" as *;
+
+// Cases grid items (partials/parts/cases-grid.php): industry tags float over the
+// blog card cover, as on the home «Кейси» cards (cases-slide__tag).
 .cases-grid {
 
-    &__item {
+    // Tablet+: filters in a sticky sidebar on the left (only when caseFilters.js shows them).
+    &__layout:has(.case-filters:not([hidden])) {
+        @include breakpoint(tablet) {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            align-items: start;
+            gap: 40px;
+        }
+    }
+
+    &__main {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 40px;
+        min-width: 0;
+    }
+
+    // Two cards per row next to the sidebar (blog listing has three).
+    &__cards {
+        @include breakpoint(tablet) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    &__item {
+        position: relative;
         min-width: 0;
 
         &.is-hidden {
@@ -12,13 +37,28 @@
         }
     }
 
+    // Over the stretched title link; clicks go through to it.
     &__tags {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        left: 16px;
+        z-index: 2;
         display: flex;
         flex-wrap: wrap;
-        gap: 4px 12px;
+        gap: 6px;
         margin: 0;
         padding: 0;
         list-style: none;
+        pointer-events: none;
+    }
+
+    &__tag {
+        padding: 5px 8px;
+        font-size: 11px;
+        color: var(--c-blue);
+        background: #fbfdff;
+        border-radius: var(--radius);
     }
 
     &__empty {
