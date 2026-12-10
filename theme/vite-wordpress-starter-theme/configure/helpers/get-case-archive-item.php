@@ -52,9 +52,11 @@ function starter_get_case_card( $post ) {
  *
  * Description = card "archive" text (see starter_get_case_card()); cover = featured
  * image, otherwise 0 (the template renders starter_get_case_placeholder_image()).
+ * Types / industries (case_deliverable / case_industry) are slug => name maps: slugs are
+ * the grid filter values, names the tags and chip labels (partials/parts/cases-grid.php).
  *
  * @param int|WP_Post $post Case post or ID.
- * @return array{id:int,url:string,title:string,description:string,cover_id:int}|null Item data, or null for an invalid post.
+ * @return array{id:int,url:string,title:string,description:string,cover_id:int,types:array<string,string>,industries:array<string,string>}|null Item data, or null for an invalid post.
  */
 function starter_get_case_archive_item( $post ) {
 	$post = get_post( $post );
@@ -76,5 +78,25 @@ function starter_get_case_archive_item( $post ) {
 		'title'       => get_the_title( $post ),
 		'description' => $card ? $card['archive'] : '',
 		'cover_id'    => $cover_id,
+		'types'       => starter_get_case_term_map( $post, 'case_deliverable' ),
+		'industries'  => starter_get_case_term_map( $post, 'case_industry' ),
 	);
+}
+
+/**
+ * Terms of a case as a slug => name map (cases archive grid filters).
+ *
+ * @param WP_Post $post     Case post.
+ * @param string  $taxonomy Taxonomy name.
+ * @return array<string,string> Slug => name, empty on error.
+ */
+function starter_get_case_term_map( WP_Post $post, $taxonomy ) {
+	$terms = wp_get_post_terms( $post->ID, $taxonomy );
+
+	if ( is_wp_error( $terms ) ) {
+		error_log( 'WARN [cases-grid] term lookup failed for case ' . $post->ID . ': ' . $taxonomy ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+		return array();
+	}
+
+	return wp_list_pluck( $terms, 'name', 'slug' );
 }

@@ -288,6 +288,27 @@
             "ui_off_text": ""
         },
         {
+            "key": "field_starter_options_cases_archive_grid",
+            "label": "Архів кейсів як блог",
+            "name": "cases_archive_grid",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Виводиться: \/cases\/ — сітка карток з фільтрами (тип робіт, галузь) замість слайдера.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
             "key": "field_starter_options_analytics_tab",
             "label": "Google \/ GTM",
             "name": "",
@@ -375,5 +396,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1794574008
+    "modified": 1796890000
 }
