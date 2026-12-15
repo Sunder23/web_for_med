@@ -1,6 +1,6 @@
 <?php
 /**
- * Single direction: shared article layout + FAQ, prev/next navigation and related directions.
+ * Single direction: shared article layout + FAQ, CTA banner, prev/next navigation and related directions.
  *
  * @package Vite_Starter
  */
@@ -25,6 +25,8 @@ get_header();
 		);
 
 		get_template_part( 'partials/parts/cpt-faq', null, (array) get_field( 'direction_faq' ) );
+
+		get_template_part( 'partials/parts/cta-banner', null, (array) get_field( 'direction_cta' ) );
 
 		get_template_part( 'partials/parts/post-nav' );
 

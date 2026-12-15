@@ -26,7 +26,7 @@
             "name": "case_card",
             "aria-label": "",
             "type": "group",
-            "instructions": "Тексти карток кейсу на головній і на /cases/. Зображення картки — зображення запису (Featured image).",
+            "instructions": "Тексти карток кейсу на головній і на \/cases\/. Зображення картки — зображення запису (Featured image).",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -63,7 +63,7 @@
                     "name": "archive_description",
                     "aria-label": "",
                     "type": "textarea",
-                    "instructions": "Виводиться: /cases/, блок FINAL PRODUCT. Порожньо → «Короткий опис».",
+                    "instructions": "Виводиться: \/cases\/, блок FINAL PRODUCT. Порожньо → «Короткий опис».",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -162,7 +162,7 @@
                     "name": "client",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "Виводиться: сторінка кейсу, мітка /*CASE: … */. Порожньо → назва запису.",
+                    "instructions": "Виводиться: сторінка кейсу, мітка \/*CASE: … *\/. Порожньо → назва запису.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -204,7 +204,7 @@
                     "name": "live_url",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "Виводиться: сторінка кейсу, бокова панель «Live Project». Можна без https://.",
+                    "instructions": "Виводиться: сторінка кейсу, бокова панель «Live Project». Можна без https:\/\/.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -310,6 +310,84 @@
                     "parent_repeater": "field_c7d41e50"
                 }
             ]
+        },
+        {
+            "key": "field_c7d41e60",
+            "label": "CTA",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_09c59f1f",
+            "label": "CTA",
+            "name": "case_cta",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "Банер із кнопкою, що відкриває форму зв'язку (виїзна панель), у кінці сторінки кейсу.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_de492950",
+                    "label": "Текст",
+                    "name": "text",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "Виводиться: текст банера у кінці сторінки кейсу. Порожньо → текст за замовчуванням з Theme Options → CTA.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "rows": 3,
+                    "placeholder": "",
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_c4433e5d",
+                    "label": "Напис на кнопці",
+                    "name": "button_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Виводиться: напис на кнопці банера. Порожньо → напис за замовчуванням з Theme Options → CTA.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
         }
     ],
     "location": [
@@ -328,7 +406,7 @@
     "instruction_placement": "label",
     "hide_on_screen": "",
     "active": true,
-    "description": "Case fields: card texts (home, /cases/) and single page data.",
+    "description": "Case fields: card texts (home, \/cases\/) and single page data.",
     "show_in_rest": 0,
-    "modified": 1796904659
+    "modified": 1797348948
 }

@@ -14,8 +14,9 @@ Directions use the shared article layout (the `services` post type was removed �
 | 4 | Sidebar: table of contents + quick-contact CTA | `partials/parts/toc.php` |
 | 5 | Post content in `.entry-content` | ″ (`the_content()`) |
 | 6 | FAQ accordion (CPT only) | `partials/parts/cpt-faq.php` (list markup: `partials/parts/faq-list.php`) |
-| 7 | Previous / next post of the same type (loops at the ends) | `partials/parts/post-nav.php` |
-| 8 | "Схожі …" — 3 posts of the same type | `partials/parts/related-posts.php` + `post-card.php` |
+| 7 | CTA banner (opens the contact drawer) | `partials/parts/cta-banner.php` |
+| 8 | Previous / next post of the same type (loops at the ends) | `partials/parts/post-nav.php` |
+| 9 | "Схожі …" — 3 posts of the same type | `partials/parts/related-posts.php` + `post-card.php` |
 
 Layout: one column on phones (hero → image → blurbs → sidebar → content). From `tablet` (1024px) up there are two columns: content up to 885px and a 295px sticky sidebar. The sidebar is rendered once and positioned with grid areas. `wp_is_mobile()` is not used because it breaks page caching.
 
@@ -25,7 +26,7 @@ Layout: one column on phones (hero → image → blurbs → sidebar → content)
 |----------|--------|------------|------------------|
 | `single-directions.php` | `direction_hero.description` | `blurbs` | `direction_faq` |
 
-The `*_cta` ACF groups are no longer rendered. There is no form before the footer any more: every contact CTA opens the contact drawer (see [Page Sections → Contact drawer and footer](page-sections.md#contact-drawer-and-footer)), and the footer of inner pages has no "Далі буде…" cover. Empty fields are skipped. The FAQ heading falls back to "Часті запитання". The related row shows nothing when there are no other posts.
+There is no form before the footer: every contact CTA, including the [CTA banner](#cta-banner), opens the contact drawer (see [Page Sections → Contact drawer and footer](page-sections.md#contact-drawer-and-footer)), and the footer of inner pages has no "Далі буде…" cover. Empty fields are skipped. The FAQ heading falls back to "Часті запитання". The related row shows nothing when there are no other posts.
 
 ## Blog post
 
@@ -37,7 +38,8 @@ The `*_cta` ACF groups are no longer rendered. There is no form before the foote
 | 2 | 880px column: H1 (centred from `tablet`), author line, lead = post excerpt, cover = featured image (`full`, eager, `fetchpriority="high"`, crop 880/583) | ″ + `partials/parts/post-author.php` |
 | 3 | «Зміст»: `[ 01 ]` + H2 text, anchor links, built by `starter_get_toc()` | ″ |
 | 4 | Post content in `.entry-content.post-single__content` | ″ (`the_content()`) |
-| 5 | «Актуальні теми»: Swiper row of compact blog cards | `partials/parts/post-related.php` + `blog-card.php` |
+| 5 | [CTA banner](#cta-banner) (`post_cta`) | `partials/parts/cta-banner.php` |
+| 6 | «Актуальні теми»: Swiper row of compact blog cards | `partials/parts/post-related.php` + `blog-card.php` |
 
 - **Author:** `starter_get_post_author()` (`configure/helpers/get-post-author.php`) → name, author archive URL, avatar from the user ACF field `user_avatar` (`group_starter_user_profile`); without it `get_avatar()`. A post without an author logs `WARN [blog] post #ID has no author`.
 - **Counter:** total = 1 (intro, incl. «Зміст») + content H2s. `assets/src/js/components/sectionCounter.js` (shared with the case page; markup `[data-section-counter]` > `[data-section-current]` / `[data-section-total]`, selectors passed to `initSectionCounter({ intro, headings })`). H2 have `scroll-margin-top` = header + bar + 24px, so «Зміст» anchors are not hidden under the sticky bar.
@@ -57,7 +59,7 @@ Run: `MSYS_NO_PATHCONV=1 docker compose -f docker/compose.yml run --rm wpcli wp 
 
 ## Single case
 
-`single-cases.php` does not use the article layout (Figma `3061:891` / `3402:462` desktop, `3124:1383` mobile). No breadcrumbs, TOC, FAQ, CTA or related cases.
+`single-cases.php` does not use the article layout (Figma `3061:891` / `3402:462` desktop, `3124:1383` mobile). No breadcrumbs, TOC, FAQ or related cases; the [CTA banner](#cta-banner) (`case_cta`) sits between the content and the prev / next strip.
 
 | Order | Part | Partial |
 |-------|------|---------|
@@ -84,6 +86,20 @@ The counter total is 1 (intro) + the content H2s. `assets/src/js/components/sect
 Old fields (`case_intro`, `case_hero`, `case_archive`, `case_done`, FAQ, CTA) were removed in December 2026; `scripts/migrate-case-fields.php` moves their data (dry run by default, `apply` to write; old meta is kept). Content scripts (historical, they write the old fields): `scripts/update-promedi-case.php` (block styles, phone 404 image) and `scripts/update-khmilclinic-case.php` (full refill of the Khmilclinic case from Figma `3402:462`: media, ACF intro/details, terms, block content; dry run by default, `apply` to write, original content in `_khmilclinic_content_backup`).
 
 Prev / next for both strips comes from `starter_get_adjacent_posts()` (`configure/helpers/get-adjacent-posts.php`).
+
+## CTA banner
+
+`partials/parts/cta-banner.php` — a navy banner (title, text, button) at the end of single posts, cases and directions. Styles: `assets/src/scss/components/_cta-banner.scss`, included in `single-post.scss`, `single-case.scss` and `single-cpt.scss`.
+
+| Template | Position | ACF group (`text`, `button_label`) |
+|----------|----------|------------------------------------|
+| `single.php` | after `post-single`, before «Актуальні теми» | `post_cta` (`group_starter_post_cta.json`) |
+| `single-cases.php` | after `case-single`, before `case-nav` | `case_cta` (`group_6ba8f99a.json`, CTA tab; old field keys, so the saved values are used) |
+| `single-directions.php` | after the FAQ, before `post-nav` | `direction_cta` (`group_41eea81b.json`) |
+
+- Fallback: each empty value is taken from Theme Options → CTA (`cta_default`: `title`, `text`, `button_label`) on its own. The title exists only in the defaults, so it is the same everywhere.
+- The button is `<a href="#contact-form" data-contact-open>`: `contactDrawer.js` opens the drawer with the CF7 form, no navigation. There is no link field (old `button_url` values `/#contact` are ignored).
+- When neither the page nor the defaults give a text or a button label, nothing is rendered and `WARN [cta-banner] empty text and default, not rendered` is logged.
 
 ## Table of contents
 

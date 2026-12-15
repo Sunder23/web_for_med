@@ -266,7 +266,7 @@
             "name": "direction_cta",
             "aria-label": "",
             "type": "group",
-            "instructions": "",
+            "instructions": "Банер із кнопкою, що відкриває форму зв'язку (виїзна панель), у кінці сторінки напрямку.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -282,7 +282,7 @@
                     "name": "text",
                     "aria-label": "",
                     "type": "textarea",
-                    "instructions": "",
+                    "instructions": "Виводиться: текст банера у кінці сторінки напрямку. Порожньо → текст за замовчуванням з Theme Options → CTA.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -302,7 +302,7 @@
                     "name": "button_label",
                     "aria-label": "",
                     "type": "text",
-                    "instructions": "",
+                    "instructions": "Виводиться: напис на кнопці банера. Порожньо → напис за замовчуванням з Theme Options → CTA.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -311,26 +311,6 @@
                         "id": ""
                     },
                     "default_value": "Обговорити рішення",
-                    "maxlength": "",
-                    "placeholder": "",
-                    "prepend": "",
-                    "append": ""
-                },
-                {
-                    "key": "field_effe3b91",
-                    "label": "Button URL",
-                    "name": "button_url",
-                    "aria-label": "",
-                    "type": "text",
-                    "instructions": "",
-                    "required": 0,
-                    "conditional_logic": 0,
-                    "wrapper": {
-                        "width": "",
-                        "class": "",
-                        "id": ""
-                    },
-                    "default_value": "\/#contact",
                     "maxlength": "",
                     "placeholder": "",
                     "prepend": "",
@@ -357,5 +337,5 @@
     "active": true,
     "description": "Fields for the directions CPT single pages.",
     "show_in_rest": 0,
-    "modified": 1783883833
+    "modified": 1797348948
 }

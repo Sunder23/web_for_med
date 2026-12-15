@@ -1,7 +1,7 @@
 <?php
 /**
- * Single case: utility bar, intro + project details + content, prev/next strip
- * (partials/parts/case-single.php, case-nav.php).
+ * Single case: utility bar, intro + project details + content, CTA banner, prev/next strip
+ * (partials/parts/case-single.php, cta-banner.php, case-nav.php).
  *
  * @package Vite_Starter
  */
@@ -15,6 +15,7 @@ get_header();
 		the_post();
 
 		get_template_part( 'partials/parts/case-single' );
+		get_template_part( 'partials/parts/cta-banner', null, (array) get_field( 'case_cta' ) );
 		get_template_part( 'partials/parts/case-nav' );
 
 	endwhile;

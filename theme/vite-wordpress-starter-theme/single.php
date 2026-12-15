@@ -1,6 +1,6 @@
 <?php
 /**
- * Single blog post (Figma 3453:479): post-single layout and the «Актуальні теми» slider.
+ * Single blog post (Figma 3453:479): post-single layout, CTA banner and the «Актуальні теми» slider.
  * CPT singles have their own single-{post_type}.php templates (article-layout).
  *
  * @package Vite_Starter
@@ -15,6 +15,7 @@ get_header();
 		the_post();
 
 		get_template_part( 'partials/parts/post-single' );
+		get_template_part( 'partials/parts/cta-banner', null, (array) get_field( 'post_cta' ) );
 
 		$categories = get_the_category();
 
