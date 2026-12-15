@@ -1,7 +1,6 @@
 @use "../mixins/breakpoint" as *;
 
-// Shared with the mobile nav grid-flash effect below — keep the panel
-// background and the grid pattern color tied to this single value.
+// Mobile nav panel background.
 $nav-mobile-bg: #F4F6F8;
 
 // Text logo (Figma 2953:17 / 3180:3736): Grunt Grotesk, tracking -3%.
@@ -259,7 +258,6 @@ $nav-mobile-bg: #F4F6F8;
     &.is-open {
         transform: translateY(0);
         visibility: visible;
-        // Duration kept in sync with the GSAP scan-line delay in mobileNav.js.
         transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s 0s;
     }
 
@@ -329,18 +327,6 @@ $nav-mobile-bg: #F4F6F8;
     }
 }
 
-.nav__scan-line {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background-color: #729FC3;
-    z-index: 20;
-    pointer-events: none;
-    will-change: transform;
-}
-
 .nav__links {
     display: flex;
     flex: 1;
@@ -379,27 +365,6 @@ $nav-mobile-bg: #F4F6F8;
         transform: rotate(45deg);
         transition: transform 0.25s, border-color 0.25s;
     }
-}
-
-// Hologram-style grid flash, triggered by mobileNav.js as the GSAP-driven
-// scan line crosses a menu item or the footer email link. One-shot (no
-// `infinite`) — JS toggles this class per element, so the keyframes own
-// the fade in/out instead of looping. Grid lines use $nav-mobile-bg so
-// they always match the panel background they sit on.
-.grid-flash::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        repeating-linear-gradient(to right,
-            transparent 0 8px,
-            $nav-mobile-bg 8px 10px),
-        repeating-linear-gradient(to bottom,
-            transparent 0 8px,
-            $nav-mobile-bg 8px 10px);
-    pointer-events: none;
-    z-index: 0;
-    animation: menu-grid-flash 1s linear;
 }
 
 .nav__mobile-footer {
@@ -462,23 +427,6 @@ $nav-mobile-bg: #F4F6F8;
     width: 100%;
     justify-content: center;
     font-size: 18px;
-}
-
-@keyframes menu-grid-flash {
-    0% {
-        opacity: 0;
-        background-position: 0 0;
-    }
-
-    50% {
-        opacity: 0.8;
-        background-position: 10px 10px;
-    }
-
-    100% {
-        opacity: 0;
-        background-position: 20px 20px;
-    }
 }
 
 @keyframes burger-glitch {
