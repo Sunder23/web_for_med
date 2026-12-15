@@ -7,6 +7,10 @@ parameters:
 	paths:
 		- configure
 		- functions.php
+	excludePaths:
+		- configure/blocks.php
+		- configure/configure.php
+		- configure/cpt-taxonomy.php
 	bootstrapFiles:
 		- phpstan-bootstrap.php
 	scanFiles:

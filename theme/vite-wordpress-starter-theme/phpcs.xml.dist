@@ -8,6 +8,16 @@
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/assets/dist/*</exclude-pattern>
 	<exclude-pattern>*/static/*</exclude-pattern>
+	<!-- Files kept as they are on production (edited there directly); not part of the theme modules. -->
+	<exclude-pattern>*/acf-blocks/*</exclude-pattern>
+	<exclude-pattern>*/page-calculator.php</exclude-pattern>
+	<exclude-pattern>*/configure/blocks.php</exclude-pattern>
+	<exclude-pattern>*/configure/configure.php</exclude-pattern>
+	<exclude-pattern>*/configure/cpt-taxonomy.php</exclude-pattern>
+	<exclude-pattern>*/template-parts/archive-cpt.php</exclude-pattern>
+	<exclude-pattern>*/template-parts/content-with-toc.php</exclude-pattern>
+	<exclude-pattern>*/template-parts/cpt-cta.php</exclude-pattern>
+	<exclude-pattern>*/template-parts/cpt-faq.php</exclude-pattern>
 
 	<arg name="basepath" value="."/>
 	<arg name="colors"/>

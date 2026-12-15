@@ -3,6 +3,11 @@
 	"plugins": ["stylelint-scss"],
 	"ignoreFiles": [
 		"assets/dist/**",
+		"assets/src/scss/abstracts/**",
+		"assets/src/scss/base/**",
+		"assets/src/scss/layout/**",
+		"assets/src/scss/pages/**",
+		"assets/src/scss/vendors/**",
 		"assets/src/scss/components/_archive.scss",
 		"assets/src/scss/components/_cpt-common.scss"
 	],

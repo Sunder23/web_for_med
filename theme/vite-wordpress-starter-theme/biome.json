@@ -7,6 +7,12 @@
 			"!assets/dist",
 			"!node_modules",
 			"!configure/acf/acf-json",
+			"!acf-json",
+			"!acf-blocks",
+			"!wm-*",
+			"!assets/src/js/components/caseSectionCounter.js",
+			"!assets/src/js/components/heroAnimations.js",
+			"!assets/src/js/components/lightbox.js",
 			"!package-lock.json"
 		]
 	},

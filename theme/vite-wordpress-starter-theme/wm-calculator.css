@@ -1,0 +1,41 @@
+#wm{--ink:var(--c-dark,#2e2f30);--accent:var(--c-blue,#1261a0);--line:var(--c-border,#dbdbdb);--pale:#e3effb;--round:var(--radius,4px);color:var(--ink);font:400 18px/1.4 var(--font-main,'Fixel Display',sans-serif);max-width:970px;margin:48px auto 80px;padding:clamp(20px,4vw,56px);background:#fff;border:1px solid var(--line);border-radius:var(--round);scroll-margin-top:85px;text-align:left}
+#wm *{box-sizing:border-box}
+#wm [hidden],.wpcf7:has(.wm-fields){display:none!important}
+#wm #wm-mail .wpcf7:not([hidden]){display:block!important}
+#wm h2,#wm h3{color:inherit;font:600 clamp(26px,3vw,38px)/1.14 var(--font-main,sans-serif);margin:26px 0 12px;letter-spacing:-.02em;text-transform:none;outline:none}
+#wm h3{font-size:26px}
+#wm p,#wm label{font:inherit;color:inherit;margin:0 0 14px}
+#wm .wm-small,#wm small,#wm .wm-count{font-size:16px;line-height:1.4;color:#545b63}
+#wm .wm-bar,#wm .wm-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#wm .wm-bar,#wm .wm-count{font-weight:500;font-size:15px;color:var(--accent)}
+#wm progress{width:100%;height:4px;border:0;border-radius:4px;background:var(--pale);overflow:hidden;margin:12px 0;display:block;accent-color:var(--accent)}
+#wm progress::-webkit-progress-bar{background:var(--pale)}
+#wm progress::-webkit-progress-value{background:var(--accent)}
+#wm .wm-list,#wm .wm-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0 16px}
+#wm button,#wm input[type=submit]{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:52px;height:auto;color:white;background:var(--accent);border:1px solid transparent;border-radius:var(--round);font:500 18px/1.25 var(--font-main,sans-serif);padding:13px 28px;text-transform:none;text-decoration:none;letter-spacing:.01em;white-space:normal;width:auto;margin:0}
+#wm button:not(.wm-link):enabled:hover,#wm input[type=submit]:hover{background:var(--c-dark-blue,#092a4a)}
+#wm label.wm-opt,#wm .wm-card{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);color:var(--ink);padding:20px;border-radius:var(--round);margin:0;cursor:pointer}
+#wm .wm-opt:last-child:nth-child(odd),#wm .wm-fields label:last-child:nth-child(odd){grid-column:1/-1}
+#wm .wm-opt strong{font:600 19px/1.25 var(--font-main,sans-serif);display:block}
+#wm .wm-opt small{display:block;margin-top:6px}
+#wm .wm-opt input{appearance:auto;position:static;opacity:1;flex:none;width:19px;height:19px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+#wm .wm-opt:hover{border-color:var(--accent)}
+#wm .wm-opt:has(:checked){border-color:var(--accent);background:var(--pale);color:var(--accent)}
+#wm .wm-opt:has(:disabled){background:#f8f9fa;opacity:.65;cursor:default;border-color:var(--line)}
+#wm button:disabled,#wm form.submitting input[type=submit]{opacity:.5;cursor:default}
+#wm button.wm-link{background:transparent;color:var(--accent);padding:10px 0}
+#wm #wm-next{margin-left:auto;min-width:145px}
+#wm :focus-visible:not(h2){outline:2px solid var(--accent);outline-offset:3px}
+#wm .wm-card{margin:10px 0;font-weight:600;cursor:default}
+#wm .wm-card b{color:var(--accent)}
+#wm .wm-nav{margin-top:24px}
+#wm #wm-mail{border-top:1px solid var(--line);margin-top:26px;padding-top:8px}
+#wm .wm-fields label{font-size:16px;font-weight:500;margin:0}
+#wm .wm-fields input{display:block;width:100%;height:52px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--round);font:inherit;padding:12px;margin-top:6px}
+#wm .wm-fields p{margin:0}
+#wm .wm-fields br{display:none}
+#wm .wm-fields p:has(>label+label){display:contents}
+#wm .wpcf7-response-output{padding:12px;margin:12px 0}
+#wm .wm-end{margin-top:16px}
+#wm .wm-end a{color:var(--accent);font-weight:500}
+@media(max-width:720px){#wm{margin:20px 12px 65px;font-size:16px;padding:19px 15px}#wm .wm-list,#wm .wm-fields{grid-template-columns:1fr;gap:10px;margin-top:16px}#wm label.wm-opt{padding:14px;gap:10px}#wm .wm-opt strong{font-size:17px}#wm .wm-opt small,#wm .wm-small{font-size:15px}#wm button,#wm input[type=submit]{font-size:16px;padding:12px 14px}#wm #wm-next{min-width:112px}#wm input[type=submit]{width:100%}}
