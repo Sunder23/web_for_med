@@ -1,7 +1,7 @@
 <?php
 /**
  * Site footer (Figma 3139:1682 desktop / 3129:1582 mobile): logo + menu,
- * contact-form CTA, socials + email.
+ * contact-form CTA, socials + email and phone (Theme Options `mail`, `phone`).
  * The contact form itself lives in the off-canvas drawer (partials/parts/contact-drawer.php).
  *
  * @package Vite_Starter
@@ -10,6 +10,7 @@
 $starter_footer = array(
 	'mail'    => starter_get_option( 'mail' ),
 	'socials' => starter_get_option( 'socials' ),
+	'phone'   => starter_get_option( 'phone' ),
 );
 
 $starter_footer_menu = has_nav_menu( 'menu-footer' ) ? 'menu-footer' : 'menu-main';
@@ -53,8 +54,15 @@ $starter_footer_menu = has_nav_menu( 'menu-footer' ) ? 'menu-footer' : 'menu-mai
 								<?php endforeach; ?>
 							</div>
 						<?php endif; ?>
-						<?php if ( ! empty( $starter_footer['mail']['url'] ) ) : ?>
-							<a href="<?php echo esc_url( $starter_footer['mail']['url'] ); ?>" class="footer__email"><?php echo esc_html( $starter_footer['mail']['title'] ); ?></a>
+						<?php if ( ! empty( $starter_footer['mail']['url'] ) || ! empty( $starter_footer['phone'] ) ) : ?>
+							<div class="footer__links">
+								<?php if ( ! empty( $starter_footer['mail']['url'] ) ) : ?>
+									<a href="<?php echo esc_url( $starter_footer['mail']['url'] ); ?>" class="footer__email"><?php echo esc_html( $starter_footer['mail']['title'] ); ?></a>
+								<?php endif; ?>
+								<?php if ( ! empty( $starter_footer['phone'] ) ) : ?>
+									<a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^\d+]/', '', $starter_footer['phone'] ) ); ?>" class="footer__email"><?php echo esc_html( $starter_footer['phone'] ); ?></a>
+								<?php endif; ?>
+							</div>
 						<?php endif; ?>
 					</div>
 				</div>

@@ -96,7 +96,7 @@ The "Послуги" page (`/services/`, Figma desktop `3534:2180`, mobile `3589
 
 The contact form is not a section and is no longer part of the footer. `partials/parts/contact-drawer.php` (rendered once from `footer.php`) shows the CF7 form from the ACF Options group `footer_contact` (Footer tab: `contact_form`; `title` / `text` override the drawer heading when filled) in an off-canvas panel: from the left on desktop, a bottom sheet on phones. `contactDrawer.js` opens it on any `[data-contact-open]` element or link ending in `#contact-form` (header CTA, mobile menu CTA, hero primary link, footer button, TOC and FAQ CTAs) and on page load when the URL hash is `#contact-form`; it closes on the close button, overlay or Esc, traps focus and pauses Lenis. If `contact_form` is empty the drawer is not rendered and `WARN [contact-drawer] footer_contact.contact_form is empty` is logged.
 
-The footer is a three-column strip (logo + menu, "Заповнити форму" button, socials + e-mail). Analytics (GTM) is configured on the "Google / GTM" tab of the same options page.
+The footer is a three-column strip (logo + menu, "Заповнити форму" button, socials + e-mail and phone: Theme Options `mail` and `phone`, Footer tab; the phone is a `tel:` link). Analytics (GTM) is configured on the "Google / GTM" tab of the same options page.
 
 ## Adding a section
 

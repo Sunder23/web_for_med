@@ -99,6 +99,27 @@
             "allow_in_bindings": 0
         },
         {
+            "key": "field_starter_options_phone",
+            "label": "Телефон",
+            "name": "phone",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Виводиться: футер, під e-mail (посилання tel:). Формат: +380 97 919 06 69",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "+380 97 919 06 69",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_69fc9e374fdf4",
             "label": "Socials",
             "name": "socials",

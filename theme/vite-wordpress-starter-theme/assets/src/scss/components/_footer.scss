@@ -145,6 +145,12 @@
         }
     }
 
+    &__links {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
     &__email {
         font-size: 18px;
         font-weight: 600;

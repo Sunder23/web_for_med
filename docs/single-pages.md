@@ -136,7 +136,7 @@ All are enqueued from `configure/theme-hooks/enqueue-listing-templates-assets.ph
 
 Blog listing details:
 
-- 6 posts per page in the main query (`configure/theme-hooks/blog-query.php`).
+- 12 posts per page in the main query (`configure/theme-hooks/blog-query.php`).
 - `partials/parts/blog-card.php`: cover in the `blog-card` image size (822×500, 2× of 411×250; after changing it run `wp media regenerate --image_size=blog-card --yes`), placeholder without a featured image; title up to two lines (two lines reserved so the author lines of a row align), its link stretched over the card; author line on top. `variant` `compact` is used by «Актуальні теми». CPT cards keep `post-card.php`.
 - «Показати ще» is a link to the next page (`/blog/page/2/`) and works without JS. `blogLoadMore.js` fetches that page, appends its `.blog-archive__item` cards (short fade-in), moves focus to the first new card, takes the next link or removes the button; on an error it falls back to normal navigation.
 - The hero has no `section::after` divider strip; the grid section ends with a 40px strip above the footer (`--section-gap: 40px`).
