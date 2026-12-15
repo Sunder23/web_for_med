@@ -7,7 +7,7 @@ A hybrid WordPress theme (Vite + SCSS frontend) with a plugin scaffold and a Doc
 
 ## Tech Stack
 - **Language:** PHP 8.2+, JavaScript (ES modules)
-- **CMS:** WordPress (Secure Custom Fields as ACF replacement, Contact Form 7, Simple Cloudflare Turnstile, Yoast SEO)
+- **CMS:** WordPress (Secure Custom Fields as ACF replacement, Contact Form 7, Simple Cloudflare Turnstile, Rank Math SEO Pro (incl. Redirections module: 301s from old Cyrillic category URLs), WPML (uk / en / bg), Cyr-To-Lat (Latin slugs for new and existing posts / terms, plugin's Ukrainian table: ц → cz, й → j))
 - **Frontend Build:** Vite 8, SCSS (Sass), `postcss-pxtorem` on build
 - **Linters:** Biome.js (JS/JSON), Stylelint + stylelint-scss (SCSS), PHPCS (WordPress standard) + PHPStan level 5
 - **Package Manager:** npm (frontend), Composer (PHP tooling)
